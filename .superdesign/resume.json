@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "targets": {
+    "/": {
+      "targetKind": "existing-ui",
+      "projectId": "2a6cf704-d8a5-4c40-9acc-a0872577bf39",
+      "baselineDraftId": "f473f3db-e8eb-4005-805e-c1369326c2d0",
+      "activeDraftId": "f473f3db-e8eb-4005-805e-c1369326c2d0",
+      "designSystemPath": ".superdesign/design-system.md",
+      "referenceIds": [
+        "src-assets-deckrite-rv-logo.png"
+      ],
+      "brandAssets": {
+        "logo": {
+          "assetKey": "src-assets-deckrite-rv-logo.png",
+          "url": "https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/2a6cf704-d8a5-4c40-9acc-a0872577bf39/brand-assets/src-assets-deckrite-rv-logo.png/deckrite-rv-logo.png",
+          "sourcePath": "src/assets/deckrite-rv-logo.png"
+        }
+      },
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "src/pages/Home.tsx",
+        "src/components/Nav.tsx",
+        "src/components/Footer.tsx",
+        "src/components/Logo.tsx",
+        "src/components/CtaSection.tsx",
+        "src/components/anim.tsx",
+        "src/index.css",
+        "src/App.tsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "8b429af66587546f4c1f599c3e31f0375196710cdfc8366f2a2bda6912761be1",
+        "src/pages/Home.tsx": "2aa039721526ee00559a31cb13b76ff837eac595fe3dd6806cdad70d7499f375",
+        "src/components/Nav.tsx": "561d4bb6f371a6dc1c6539c7dc8bcd2e1ddba24fe8117b5e886af3b9e3237693",
+        "src/components/Footer.tsx": "ad2bfaea56278b10550e2db6e91a21fa052d697132d375a60f5453e6c4fa2793",
+        "src/components/Logo.tsx": "4f442780b41cdcc4dc3af253211baf1983b6330045d9348b1d8e28506fbc95cd",
+        "src/components/CtaSection.tsx": "f5cdba14c311c6b8834307d6f872a8705edea367d6e5970aaa7bad9586fcf8b9",
+        "src/components/anim.tsx": "b752cd9e1a81d20e94909e21cd2404d98244f1f7566f42b9c68468667dc92c05",
+        "src/index.css": "599ed14ea62768de88419259e77b897a9531788d7a560dbe2b86079a3431174e",
+        "src/App.tsx": "618543b80ae8001498bd8c3a9ca6378fe9785552894d77bf1d49112aaf122d78"
+      },
+      "components": [
+        {
+          "name": "Logo",
+          "id": "6ef2d10d-ca2a-4f5a-abd9-73c6ad204b60",
+          "sourcePath": "src/components/Logo.tsx",
+          "logoAssetKey": "src-assets-deckrite-rv-logo.png"
+        },
+        {
+          "name": "NavBar",
+          "id": "fb820501-6207-4f40-a228-8e4955ba36fc",
+          "sourcePath": "src/components/Nav.tsx",
+          "logoAssetKey": "src-assets-deckrite-rv-logo.png"
+        },
+        {
+          "name": "Footer",
+          "id": "51c6a212-f778-4478-8638-64005b1cf658",
+          "sourcePath": "src/components/Footer.tsx",
+          "logoAssetKey": "src-assets-deckrite-rv-logo.png"
+        }
+      ],
+      "drafts": {
+        "f473f3db-e8eb-4005-805e-c1369326c2d0": {
+          "title": "Current Home",
+          "visualDirection": "pixel-perfect current dark editorial home",
+          "currentVersion": 1
+        },
+        "c41e7337-37d7-4298-a9f8-99c15f1f020c": {
+          "title": "DeckRite RV — Family Design System Refresh",
+          "visualDirection": "deckrite.com family look with company top bar",
+          "parentDraftId": "f473f3db-e8eb-4005-805e-c1369326c2d0",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-11-30T16:52:55.196Z"
+    }
+  }
+}

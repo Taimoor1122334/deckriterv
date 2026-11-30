@@ -5,7 +5,7 @@ import {
   ArrowRight, ArrowUpRight, ArrowsClockwise, BookOpen, Broom, ChatCircleDots, ChatText, CircleNotch, Lightning, MapPin,
   NavigationArrow, PaperPlaneTilt, Phone, Question, SealCheck, Factory, WarningCircle, type Icon,
 } from "@phosphor-icons/react";
-import * as A from "../assets/images";
+import { chartSwatch as C } from "../assets/chartSwatches";
 import { ADDRESS_LINE, MAPS, SITE, type ContactTopic } from "../data/site";
 import { Btn, Eyebrow, Reveal, SplitText, ease } from "../components/anim";
 import BrochureLink from "../components/BrochureLink";
@@ -46,12 +46,12 @@ const BROCHURE_MSG = "Please send me the DeckRite RV color chart.";
 
 /* ------------------------------------------------------------------ hero -- */
 const FLOATERS = [
-  { img: A.swTanJuteThumb, cls: "right-[7%] top-[16%] w-44 rotate-[8deg]", depth: 36, dur: 7 },
-  { img: A.swRaisedBlackCoinThumb, cls: "right-[27%] top-[26%] w-32 -rotate-[10deg]", depth: 18, dur: 6 },
-  { img: A.swGrayPlankThumb, cls: "right-[13%] top-[48%] w-40 -rotate-[4deg]", depth: 48, dur: 8 },
-  { img: A.swColonialThumb, cls: "right-[33%] top-[58%] w-24 rotate-[14deg]", depth: 14, dur: 5.5 },
-  { img: A.swBlackDiamondThumb, cls: "right-[3%] top-[70%] w-28 rotate-[18deg]", depth: 26, dur: 6.5 },
-  { img: A.swBrownPlankThumb, cls: "right-[22%] top-[14%] w-24 -rotate-[16deg]", depth: 12, dur: 7.5 },
+  { img: C.juteTan, cls: "right-[7%] top-[16%] w-44 rotate-[8deg]", depth: 36, dur: 7 },
+  { img: C.blackRaisedCoin, cls: "right-[27%] top-[26%] w-32 -rotate-[10deg]", depth: 18, dur: 6 },
+  { img: C.grayPlank, cls: "right-[13%] top-[48%] w-40 -rotate-[4deg]", depth: 48, dur: 8 },
+  { img: C.colonial, cls: "right-[33%] top-[58%] w-24 rotate-[14deg]", depth: 14, dur: 5.5 },
+  { img: C.blackDiamond, cls: "right-[3%] top-[70%] w-28 rotate-[18deg]", depth: 26, dur: 6.5 },
+  { img: C.brownPlank, cls: "right-[22%] top-[14%] w-24 -rotate-[16deg]", depth: 12, dur: 7.5 },
 ];
 
 function Floater({ f, mx, my, i }: { f: (typeof FLOATERS)[number]; mx: MotionValue<number>; my: MotionValue<number>; i: number }) {
@@ -68,16 +68,6 @@ function Floater({ f, mx, my, i }: { f: (typeof FLOATERS)[number]; mx: MotionVal
   );
 }
 
-function Chars({ text, delay = 0, className = "" }: { text: string; delay?: number; className?: string }) {
-  return (
-    <span className={`inline-flex overflow-hidden pb-[0.06em] ${className}`}>
-      {text.split("").map((c, i) => (
-        <motion.span key={i} initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ delay: delay + i * 0.04, duration: 0.7, ease }} className="inline-block">{c}</motion.span>
-      ))}
-    </span>
-  );
-}
-
 function Hero() {
   const mx = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
   const my = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
@@ -87,43 +77,35 @@ function Hero() {
     my.set((e.clientY - r.top) / r.height - 0.5);
   };
   return (
-    <section onMouseMove={onMove} className="relative overflow-hidden bg-ink pb-24 pt-36 md:pb-28 md:pt-48 lg:min-h-[100svh] lg:pt-56">
-      <div className="grain absolute inset-0" />
-      <div className="pointer-events-none absolute -left-40 top-20 h-[520px] w-[520px] rounded-full bg-brand/25 blur-[150px]" />
-      <div className="pointer-events-none absolute inset-0 hidden md:block">
+    <section onMouseMove={onMove} className="relative overflow-hidden bg-white pb-16 pt-36 md:pb-20 md:pt-40 lg:pt-44">
+      <div className="pointer-events-none absolute inset-0 hidden lg:block">
         {FLOATERS.map((f, i) => <Floater key={i} f={f} mx={mx} my={my} i={i} />)}
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/10" />
 
       <div className="relative mx-auto site">
-        <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4, duration: 0.8 }}
-          className="mb-6 flex items-center gap-3 text-xs uppercase tracking-[0.35em] text-white/70">
-          <span className="h-px w-10 bg-brand" /> Contact Us
-        </motion.p>
-        <h1 className="max-w-[16ch] text-5xl font-extrabold leading-none tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl">
-          <SplitText text="Let's talk" delay={0.5} /><br />
-          <SplitText text="about your" delay={0.65} className="text-white/90" /> <SplitText text="floors." delay={0.8} className="font-serif italic font-normal text-brand-light" />
+        <div className="max-w-xl">
+        <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.6 }}
+          className="text-sm font-semibold text-brand">Contact Us</motion.p>
+        <h1 className="mt-4 max-w-[14ch] text-4xl font-semibold leading-[1.05] tracking-tight text-brand sm:text-5xl lg:text-6xl">
+          <SplitText text="Let's talk" delay={0.15} /><br />
+          <SplitText text="about your floors." delay={0.3} />
         </h1>
-        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0, duration: 0.8 }}
-          className="mt-6 max-w-lg text-lg leading-relaxed text-white/65">
+        <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.6 }}
+          className="mt-5 max-w-lg text-lg leading-relaxed text-ink/70">
           Specifying a floor, choosing a product or checking a warranty? The DeckRite RV team in North Little Rock, Arkansas works directly with OEM partners.
         </motion.p>
 
-        <a href={SITE.phone.href} className="group mt-12 inline-block" aria-label={`Call toll free ${SITE.phone.pretty}`}>
-          <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }} className="block text-[11px] uppercase tracking-[0.35em] text-white/50">Call toll free</motion.span>
-          <span className="mt-2 flex flex-wrap items-baseline text-[2.6rem] font-extrabold leading-none tracking-tight text-white sm:text-7xl lg:text-[6.5rem]">
-            <Chars text="888-450-" delay={1.15} />
-            <Chars text="DECK" delay={1.5} className="font-serif font-normal italic text-brand-light" />
-          </span>
-          <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.9 }} className="mt-4 flex items-center gap-3 text-sm text-white/55">
-            <span className="h-px w-10 bg-brand transition-all duration-500 group-hover:w-24" /> {SITE.phone.pretty} · tap to call
-          </motion.span>
+        <a href={SITE.phone.href} className="group mt-8 inline-block" aria-label={`Call toll free ${SITE.phone.pretty}`}>
+          <span className="block text-sm font-semibold text-ink/50">Call toll free</span>
+          <span className="mt-1 block text-3xl font-semibold tracking-tight text-brand sm:text-4xl">{SITE.phone.vanity}</span>
+          <span className="mt-2 block text-sm text-ink/55">{SITE.phone.pretty}</span>
         </a>
 
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.0, duration: 0.8 }} className="mt-10 flex flex-wrap gap-4">
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.6 }} className="mt-8 flex flex-wrap gap-3">
           <Btn scrollTo="form">Send a message</Btn>
-          <Btn variant="ghost" href={MAPS.directions} external>Get directions</Btn>
+          <Btn variant="light" href={MAPS.directions} external>Get directions</Btn>
         </motion.div>
+        </div>
       </div>
     </section>
   );

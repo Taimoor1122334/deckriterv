@@ -3,6 +3,12 @@ import {
   type Icon as PhosphorIcon,
 } from "@phosphor-icons/react";
 import * as A from "../assets/images";
+import { chartSwatch as C } from "../assets/chartSwatches";
+import heroImg from "../assets/generated/hero.jpg";
+import officeImg from "../assets/generated/office-command.jpg";
+import showerImg from "../assets/generated/shower-combo.jpg";
+import camperImg from "../assets/generated/camper-interior.jpg";
+import plankImg from "../assets/generated/plank-ramp.jpg";
 
 export type AppSpec = { icon: PhosphorIcon; value: string; label: string };
 export type AppFeature = { icon: PhosphorIcon; title: string; desc: string };
@@ -40,15 +46,15 @@ export const APPLICATIONS: Application[] = [
     eyebrow: "Sport / Utility Trailers",
     title: ["Shield RV.", "Built for the", "tough stuff."],
     tagline: "3 mm Diamond Plate or 2.15 mm Raised Coin — engineered to resist the rigors of tougher environments and applications.",
-    hero: A.pageSportHero,
-    banner: A.bannerSport,
-    bannerCaption: "Diamond plating inside a toy hauler",
-    lifestyle: A.lifeSport,
-    lifestyleTitle: "Garage floors, enclosed & cargo trailers, small and micro campers.",
+    hero: officeImg,
+    banner: showerImg,
+    bannerCaption: "Raised-coin flooring in a shower combo trailer",
+    lifestyle: heroImg,
+    lifestyleTitle: "Office command trailers and shower combo trailers.",
     lifestyleText: "Shield RV is manufactured with virgin PVC and high-tech polymeric plasticizers for long-term flexibility and performance. The PVC film is extruded onto a non-woven polyester backing that provides dimensional stability and a superior adhering substrate to wood or aluminum. Standard rolls run 102\" wide (8.5') × 100' long — shorter rolls are available on request.",
     intro: [
       "DeckRite offers the Shield RV product in a variety of colors and embossing designs. Shield RV in either 3mm Diamond Plate or 2.15mm Raised Coin is engineered to resist the rigors of tougher environments and applications.",
-      "Common uses for Shield RV are on the garage floors of Toy Haulers, in Enclosed Trailers, Cargo Trailers and in Small and Micro Campers.",
+      "Common uses for Shield RV are on the garage floors of Toy Haulers, in Enclosed Trailers, Cargo Trailers and in Small and Micro Campers. It is the floor in Rich Specialty Trailers office command trailers and shower combo trailers.",
     ],
     statement: "When the floor takes a beating, Shield RV takes it in stride.",
     specs: [
@@ -66,13 +72,13 @@ export const APPLICATIONS: Application[] = [
       { icon: ShieldCheck, title: "Wood or aluminum substrate", desc: "The non-woven polyester backing adheres cleanly to wood or aluminum subfloors." },
     ],
     colors: [
-      { name: "Black Diamond", group: "Diamond", thumb: A.swBlackDiamondThumb, img: A.swBlackDiamondHd, tint: "#26272a" },
-      { name: "Gray Diamond", group: "Diamond", thumb: A.swGrayDiamondThumb, img: A.swGrayDiamondHd, tint: "#8d8f93" },
+      { name: "Black Diamond", group: "Diamond", thumb: C.blackDiamond, img: C.blackDiamond, tint: "#181818" },
+      { name: "Gray Diamond", group: "Diamond", thumb: C.grayDiamond, img: C.grayDiamond, tint: "#484848" },
       { name: "Dark Gray Speckled", group: "Speckled Diamond", thumb: A.swDarkGraySpeckledDiamondThumb, img: A.swDarkGraySpeckledDiamondHd, tint: "#4a4d52" },
       { name: "Light Gray Speckled", group: "Speckled Diamond", thumb: A.swLightGraySpeckledDiamondThumb, img: A.swLightGraySpeckledDiamondHd, tint: "#b9bbbe" },
       { name: "Tan Speckled", group: "Speckled Diamond", thumb: A.swTanSpeckledDiamondThumb, img: A.swTanSpeckledDiamondHd, tint: "#a8957c" },
-      { name: "Raised Black Coin", group: "Raised Coin", thumb: A.swRaisedBlackCoinThumb, img: A.swRaisedBlackCoinHd, tint: "#1d1e21" },
-      { name: "Raised Gray Coin", group: "Raised Coin", thumb: A.swRaisedGrayCoinThumb, img: A.swRaisedGrayCoinHd, tint: "#77797d" },
+      { name: "Black Raised Coin", group: "Raised Coin", thumb: C.blackRaisedCoin, img: C.blackRaisedCoin, tint: "#282828" },
+      { name: "Gray Raised Coin", group: "Raised Coin", thumb: C.grayRaisedCoin, img: C.grayRaisedCoin, tint: "#484848" },
     ],
     install: {
       title: "Simple, straight-forward installation",
@@ -88,10 +94,10 @@ export const APPLICATIONS: Application[] = [
     eyebrow: "Ramp / Deck",
     title: ["DeckRite Plank.", "The ramp that", "feels like home."],
     tagline: "A realistic wood look with the slip resistance and durability you expect — made for exterior decks and ramps.",
-    hero: A.pageRampHero,
-    banner: A.bannerRamp,
-    bannerCaption: "A toy hauler ramp, unfolded into a patio",
-    lifestyle: A.lifeRamp,
+    hero: plankImg,
+    banner: plankImg,
+    bannerCaption: "Wood-look vinyl plank on a folded-down trailer ramp",
+    lifestyle: plankImg,
     lifestyleTitle: "From garage floor to campsite patio — one continuous design.",
     lifestyleText: "Over the years the function of toy hauler ramps has evolved to include using them as exterior decks. Plank delivers a realistic wood look for these installations and at the same time provides the slip resistance and durability you would expect from a more industrial-looking product. It reflects a more relaxing setting and truly makes you feel right at home enjoying the comfort of your deck.",
     intro: [
@@ -113,8 +119,8 @@ export const APPLICATIONS: Application[] = [
       { icon: Ruler, title: "102\" wide, no seams", desc: "Manufactured 102\" wide — wide enough to eliminate the need for seaming in any RV application." },
     ],
     colors: [
-      { name: "Brown Plank", group: "DeckRite Plank", thumb: A.swBrownPlankThumb, img: A.swBrownPlankHd, tint: "#7a5c42" },
-      { name: "Gray Plank", group: "DeckRite Plank", thumb: A.swGrayPlankThumb, img: A.swGrayPlankHd, tint: "#8a8578" },
+      { name: "Brown Plank", group: "DeckRite Plank", thumb: C.brownPlank, img: C.brownPlank, tint: "#987858" },
+      { name: "Gray Plank", group: "DeckRite Plank", thumb: C.grayPlank, img: C.grayPlank, tint: "#787868" },
     ],
     install: {
       title: "One material, inside and out",
@@ -130,14 +136,14 @@ export const APPLICATIONS: Application[] = [
     eyebrow: "RV Interiors",
     title: ["ULTRA Woven PVC.", "Luxury under", "every step."],
     tagline: "Luxurious woven patterns, feet-friendly comfort and a touch of elegance for your RV investment.",
-    hero: A.pageInteriorsHero,
-    banner: A.bannerInteriors,
-    bannerCaption: "Woven PVC through the living space",
-    lifestyle: A.lifeInteriors,
+    hero: camperImg,
+    banner: camperImg,
+    bannerCaption: "Woven vinyl through a compact camper living area",
+    lifestyle: camperImg,
     lifestyleTitle: "A living area that feels few can compare with.",
     lifestyleText: "Woven PVC flooring is changing the way consumers think of flooring in the RV and marine industries. ULTRA represents the pinnacle of innovative design and feet-friendly comfort. ULTRA-FB is engineered for applications where an attractive woven flooring is required at a comfortable price.",
     intro: [
-      "DeckRite ULTRA Woven PVC flooring provides luxurious patterns that complement any RV interior décor. They are unique and comfortable and can add a touch of elegance to your RV investment.",
+      "DeckRite ULTRA Woven PVC flooring provides luxurious patterns that complement any RV interior décor. They are unique and comfortable and can add a touch of elegance to your RV investment. ULTRA is used in compact camper living areas such as the Airstream Basecamp.",
       "ULTRA is available in two construction options: DeckRite ULTRA is woven PVC laminated to a 5mm (1/4\"+/-) foam, or DeckRite ULTRA-FB is woven PVC laminated to an 80-gram non-woven polyester backing.",
     ],
     statement: "The living areas of your RV, with a look and feel few can compare with.",
@@ -145,23 +151,25 @@ export const APPLICATIONS: Application[] = [
       { icon: Stack, value: "Woven PVC", label: "Construction" },
       { icon: Drop, value: "5 mm foam", label: "ULTRA backing" },
       { icon: Stack, value: "80 g", label: "ULTRA-FB backing" },
-      { icon: Scales, value: "8 patterns", label: "Colors & designs" },
+      { icon: Scales, value: "10 colors", label: "ULTRA & LUXE" },
     ],
     features: [
-      { icon: Scales, title: "8 patterns", desc: "Gray Jute, Tan Jute, Hempshire, Tan Teak, Gray Teak, Colonial, Pillar Gray and Pillar Tan." },
+      { icon: Scales, title: "10 colors", desc: "Jute Tan, Jute Gray, Colonial, Dune Twill, Pillar Tan, Pillar Gray, Teak Tan and Teak Gray, plus ULTRA LUXE Aztec and Bamboo Gray." },
       { icon: Drop, title: "Feet-friendly comfort", desc: "The 5mm foam-backed ULTRA is the pinnacle of comfort underfoot; ULTRA-FB hits a comfortable price." },
       { icon: SunHorizon, title: "Complements any décor", desc: "Luxurious patterns designed to work with the interior décor of towable trailers and fifth wheels alike." },
       { icon: Wrench, title: "RV & marine proven", desc: "The same woven PVC technology trusted in RVs and boats — pontoons, fishing and sport boats." },
     ],
     colors: [
-      { name: "Gray Jute", group: "ULTRA Woven", thumb: A.swGrayJuteThumb, img: A.swGrayJuteHd, tint: "#8d8f93" },
-      { name: "Tan Jute", group: "ULTRA Woven", thumb: A.swTanJuteThumb, img: A.swTanJuteHd, tint: "#a8957c" },
-      { name: "Hempshire", group: "ULTRA Woven", thumb: A.swHempshireThumb, img: A.swHempshireHd, tint: "#9b8a70" },
-      { name: "Tan Teak", group: "ULTRA Woven", thumb: A.swTanTeakThumb, img: A.swTanTeakHd, tint: "#8a6a4a" },
-      { name: "Gray Teak", group: "ULTRA Woven", thumb: A.swGrayTeakThumb, img: A.swGrayTeakHd, tint: "#7d7a74" },
-      { name: "Colonial", group: "ULTRA Woven", thumb: A.swColonialThumb, img: A.swColonialHd, tint: "#b0a08a" },
-      { name: "Pillar Gray", group: "ULTRA Woven", thumb: A.swPillarGreyThumb, img: A.swPillarGreyHd, tint: "#96989c" },
-      { name: "Pillar Tan", group: "ULTRA Woven", thumb: A.swPillarTanThumb, img: A.swPillarTanHd, tint: "#b09a7e" },
+      { name: "Jute Tan", group: "ULTRA", thumb: C.juteTan, img: C.juteTan, tint: "#888878" },
+      { name: "Jute Gray", group: "ULTRA", thumb: C.juteGray, img: C.juteGray, tint: "#686868" },
+      { name: "Colonial", group: "ULTRA", thumb: C.colonial, img: C.colonial, tint: "#888888" },
+      { name: "Dune Twill", group: "ULTRA", thumb: C.duneTwill, img: C.duneTwill, tint: "#887868" },
+      { name: "Pillar Tan", group: "ULTRA", thumb: C.pillarTan, img: C.pillarTan, tint: "#988878" },
+      { name: "Pillar Gray", group: "ULTRA", thumb: C.pillarGray, img: C.pillarGray, tint: "#888888" },
+      { name: "Teak Tan", group: "ULTRA", thumb: C.teakTan, img: C.teakTan, tint: "#887868" },
+      { name: "Teak Gray", group: "ULTRA", thumb: C.teakGray, img: C.teakGray, tint: "#787878" },
+      { name: "Aztec", group: "ULTRA LUXE", thumb: C.aztec, img: C.aztec, tint: "#887868" },
+      { name: "Bamboo Gray", group: "ULTRA LUXE", thumb: C.bambooGray, img: C.bambooGray, tint: "#989898" },
     ],
     install: {
       title: "Easy to live with, easier to clean",

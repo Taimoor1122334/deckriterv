@@ -1,15 +1,15 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Great+Vibes&family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #9b1c1f;
-  --color-brand-dark: #7a1518;
-  --color-brand-light: #e0585b;
-  --color-ink: #131416;
-  --color-paper: #f7f5f1;
-  --color-stone: #e8e4dd;
-  --font-sans: "Manrope", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --color-brand: #053975;
+  --color-brand-dark: #032a56;
+  --color-brand-light: #6fa0e0;
+  --color-ink: #0b1c33;
+  --color-paper: #f4f7fb;
+  --color-stone: #e6edf5;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-serif: "Poppins", system-ui, sans-serif;
 }
 
 /* Page columns run the full viewport. Side space grows slightly on big screens
@@ -22,7 +22,9 @@
 }
 
 html { scroll-behavior: smooth; }
-body { background: #131416; }
+body { background: #ffffff; color: #0b1c33; }
+h1, h2, h3 { font-family: var(--font-serif); }
+.script-line { font-family: "Great Vibes", cursive; }
 
 .grain { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"); pointer-events: none; }
 
@@ -32,7 +34,7 @@ body { background: #131416; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* Offset in-page scroll targets (and focused fields) below the fixed header */
-[id] { scroll-margin-top: 128px; }
+[id] { scroll-margin-top: 150px; }
 
 /* Dark, monochrome Google Map to match the brand palette */
 .map-dark { filter: grayscale(1) invert(0.92) contrast(0.85) brightness(0.95); }

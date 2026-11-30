@@ -43,8 +43,8 @@ type BtnProps = {
 };
 
 export function Btn({ children, variant = "red", to, state, scrollTo, href, external, onClick, className = "" }: BtnProps) {
-  const s = { red: "bg-brand text-white", ghost: "border border-white/40 text-white", light: "border border-ink/20 text-ink", dark: "bg-ink text-white" }[variant];
-  const cls = `group relative inline-flex items-center gap-3 overflow-hidden px-7 py-4 text-sm font-semibold tracking-wide uppercase ${s} ${className}`;
+  const s = { red: "bg-brand text-white", ghost: "border border-white/50 text-white", light: "border border-brand/25 bg-white text-brand", dark: "bg-ink text-white" }[variant];
+  const cls = `group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-7 py-3.5 text-sm font-semibold ${s} ${className}`;
   const inner = (
     <>
       <span className="absolute inset-0 -translate-x-full bg-white/15 transition-transform duration-500 group-hover:translate-x-0" />

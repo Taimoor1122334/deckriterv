@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "url": "https://marideck.com",
+    "title": "Marideck | Türkiye için Gemi Acentesi Yönetim Sistemi",
+    "description": "Gemi acenteleri, armatörler ve operasyon ekipleri için tek platform. Gemi takip sistemi, filo yönetimi, belge takibi ve liman operasyon yazılımı. Türkiye'de geliştirildi.",
+    "language": "tr",
+    "viewport": "width=device-width, initial-scale=1",
+    "themeColor": "#0a0f1c",
+    "ogImage": null,
+    "ogTitle": "Marideck | Türkiye için Gemi Acentesi Yönetim Sistemi",
+    "ogDescription": "Gemi acenteleri, armatörler ve operasyon ekipleri için tek platform. Gemi takip sistemi, filo yönetimi ve liman operasyon yazılımı."
+  },
+  "theme": {
+    "mode": "light",
+    "bodyBackground": "#ffffff",
+    "isDark": false,
+    "confidence": 0.9
+  },
+  "brand": {
+    "name": "Marideck",
+    "favicon": {
+      "href": "https://www.marideck.com/favicon.ico?favicon.e3ba82d4.ico",
+      "type": null
+    }
+  },
+  "colors": {
+    "dominant": [
+      {
+        "hex": "#000000",
+        "ratio": 0.72
+      },
+      {
+        "hex": "#ffffff",
+        "ratio": 0.28
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#ffffff",
+        "role": "background",
+        "source": "computed"
+      },
+      {
+        "hex": "#333333",
+        "role": "foreground",
+        "source": "computed"
+      }
+    ],
+    "cssVariables": {
+      "--tw-gradient-via": "#000000",
+      "--tw-gradient-from": "#000000",
+      "--color-white": "#fff",
+      "--tw-gradient-to": "#000000",
+      "--color-black": "#000",
+      "--background": "#01060c",
+      "--foreground": "#f5f9fb",
+      "--card": "#060e15",
+      "--card-foreground": "#f5f9fb",
+      "--popover": "#030a11",
+      "--popover-foreground": "#f5f9fb",
+      "--primary": "#00a88b",
+      "--primary-foreground": "#f5f9fb",
+      "--secondary": "#0d1c27",
+      "--secondary-foreground": "#e8f0f3",
+      "--muted": "#0e171e",
+      "--muted-foreground": "#748389",
+      "--accent": "#00a88b",
+      "--accent-foreground": "#f5f9fb",
+      "--destructive": "#82181a",
+      "--destructive-foreground": "#fb2c36",
+      "--border": "#1b2b36",
+      "--input": "#09131a",
+      "--ring": "#00a88b",
+      "--chart-1": "#00a88b",
+      "--chart-2": "#08b6af",
+      "--chart-3": "#238ea9",
+      "--chart-4": "#298084",
+      "--chart-5": "#5cc3b0",
+      "--sidebar": "#030a11",
+      "--sidebar-foreground": "#f5f9fb",
+      "--sidebar-primary": "#00a88b",
+      "--sidebar-primary-foreground": "#f5f9fb",
+      "--sidebar-accent": "#0d1c27",
+      "--sidebar-accent-foreground": "#e8f0f3",
+      "--sidebar-border": "#1b2b36",
+      "--sidebar-ring": "#00a88b"
+    },
+    "gradients": [
+      {
+        "css": "radial-gradient(circle, rgb(255, 255, 255) 0%, rgba(0, 0, 0, 0) 70%)",
+        "sampleColors": [
+          "#ffffff",
+          "#000000"
+        ]
+      },
+      {
+        "css": "linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.08) 40%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.08) 60%, rgba(0, 0, 0, 0) 100%)",
+        "sampleColors": [
+          "#000000",
+          "#ffffff"
+        ]
+      },
+      {
+        "css": "linear-gradient(rgba(255, 255, 255, 0.02) 1px, rgba(0, 0, 0, 0) 1px)",
+        "sampleColors": [
+          "#ffffff",
+          "#000000"
+        ]
+      },
+      {
+        "css": "linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, rgba(0, 0, 0, 0) 1px)",
+        "sampleColors": [
+          "#ffffff",
+          "#000000"
+        ]
+      },
+      {
+        "css": "linear-gradient(0deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0) 2px, rgba(255, 255, 255, 0.016) 2px, rgba(255, 255, 255, 0.016) 4px)",
+        "sampleColors": [
+          "#000000",
+          "#ffffff"
+        ]
+      },
+      {
+        "css": "linear-gradient(rgba(0, 0, 0, 0) 0%, oklab(0.999994 0.0000455678 0.0000200868 / 0.03) 50%, rgba(0, 0, 0, 0) 100%)",
+        "sampleColors": [
+          "#000000"
+        ]
+      },
+      {
+        "css": "radial-gradient(rgba(0, 0, 0, 0) 30%, rgb(0, 0, 0) 100%)",
+        "sampleColors": [
+          "#000000"
+        ]
+      },
+      {
+        "css": "linear-gradient(rgb(255, 255, 255) 0%, rgb(255, 255, 255) 50%, lab(65.9269 -0.832707 -8.17473) 100%)",
+        "sampleColors": [
+          "#ffffff"
+        ]
+      },
+      {
+        "css": "linear-gradient(rgb(255, 255, 255) 0%, rgb(255, 255, 255) 50%, lab(35.6337 -1.58697 -10.8425) 100%)",
+        "sampleColors": [
+          "#ffffff"
+        ]
+      },
+      {
+        "css": "linear-gradient(to right, rgba(0, 0, 0, 0) 0%, oklab(0.999994 0.0000455678 0.0000200868 / 0.3) 100%)",
+        "sampleColors": [
+          "#000000"
+        ]
+      }
+    ]
+  },
+  "logo": {
+    "status": "unconfirmed",
+    "reason": "confirm_failed",
+    "best": null,
+    "candidates": [
+      {
+        "selector": "img.jsx-71edfd8fdc950c9b",
+        "href": "https://www.marideck.com/images/kmaritime-logo.png",
+        "type": "png",
+        "width": 292,
+        "height": 265,
+        "svgContent": null,
+        "colors": [],
+        "isLight": false,
+        "isDark": false,
+        "needsDarkBackground": false,
+        "needsLightBackground": false,
+        "ownership": "first-party"
+      }
+    ]
+  },
+  "fonts": {
+    "computed": [
+      {
+        "family": "Inter, \"Inter Fallback\"",
+        "weights": [
+          "400",
+          "900",
+          "300",
+          "500",
+          "700",
+          "600"
+        ],
+        "source": "web"
+      }
+    ],
+    "baseSizePx": 16
+  },
+  "confidence": {
+    "colorExtraction": 0.9,
+    "logoDetection": 0.2,
+    "fontDetection": 0.8
+  },
+  "screenshot": null,
+  "assets": {}
+}

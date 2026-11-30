@@ -98,8 +98,7 @@ await photo("pontoon.jpg", "who-marine");
 await photo("yellowstone-rvs.jpg", "who-rv");
 await photo("factory-rolls.jpg", "who-craft");
 
-// FAQs - hero is cropped portrait (4:5) around the subject for the split layout
-await emit("faq-hero.jpg", "faq-hero", { extract: { left: 348, top: 0, width: 854, height: 1068 }, resize: [860, 1075], q: 70 });
+await photo("faq-hero.jpg", "faq-hero", 70, 1400);
 await photo("faq-install.jpg", "faq-install", 66, 1000);
 await photo("faq-mop.jpg", "faq-mop", 66, 1000);
 

@@ -1,0 +1,330 @@
+{
+  "meta": {
+    "url": "https://deckrite.com",
+    "title": "DeckRite",
+    "description": "",
+    "language": "en-US",
+    "viewport": "width=device-width, initial-scale=1",
+    "themeColor": null,
+    "ogImage": null,
+    "ogTitle": "DeckRite",
+    "ogDescription": ""
+  },
+  "theme": {
+    "mode": "light",
+    "bodyBackground": "#ffffff",
+    "isDark": false,
+    "confidence": 0.9
+  },
+  "brand": {
+    "name": "–",
+    "favicon": {
+      "href": "https://deckrite.com/wp-content/uploads/2026/10/cropped-deckrite-icon-32x32.png",
+      "type": null
+    }
+  },
+  "colors": {
+    "dominant": [
+      {
+        "hex": "#000000",
+        "ratio": 0.213
+      },
+      {
+        "hex": "#1f2933",
+        "ratio": 0.203
+      },
+      {
+        "hex": "#ffffff",
+        "ratio": 0.197
+      },
+      {
+        "hex": "#053975",
+        "ratio": 0.178
+      },
+      {
+        "hex": "#334155",
+        "ratio": 0.076
+      },
+      {
+        "hex": "#1e293b",
+        "ratio": 0.027
+      },
+      {
+        "hex": "#64748b",
+        "ratio": 0.024
+      },
+      {
+        "hex": "#e2e8f0",
+        "ratio": 0.024
+      },
+      {
+        "hex": "#0f172a",
+        "ratio": 0.018
+      },
+      {
+        "hex": "#475569",
+        "ratio": 0.016
+      },
+      {
+        "hex": "#6ad0ca",
+        "ratio": 0.01
+      },
+      {
+        "hex": "#cbd5e1",
+        "ratio": 0.005
+      },
+      {
+        "hex": "#94a3b8",
+        "ratio": 0.003
+      },
+      {
+        "hex": "#c3364c",
+        "ratio": 0.003
+      },
+      {
+        "hex": "#f8fafc",
+        "ratio": 0.001
+      },
+      {
+        "hex": "#0c1b33",
+        "ratio": 0.001
+      },
+      {
+        "hex": "#f1f5f9",
+        "ratio": 0.001
+      },
+      {
+        "hex": "#081225",
+        "ratio": 0
+      },
+      {
+        "hex": "#f3eee6",
+        "ratio": 0
+      }
+    ],
+    "palette": [
+      {
+        "hex": "#ffffff",
+        "role": "background",
+        "source": "computed"
+      },
+      {
+        "hex": "#1f2933",
+        "role": "foreground",
+        "source": "computed"
+      },
+      {
+        "hex": "#053975",
+        "role": "primary",
+        "source": "heuristic"
+      },
+      {
+        "hex": "#c3364c",
+        "role": "secondary",
+        "source": "heuristic"
+      },
+      {
+        "hex": "#6ad0ca",
+        "role": "accent",
+        "source": "heuristic"
+      }
+    ],
+    "cssVariables": {
+      "--wp--preset--color--navy-dark": "#032650",
+      "--wp--preset--gradient--midnight": "#020381",
+      "--wp-admin-theme-color-darker-20": "#005a87",
+      "--wp--preset--shadow--outlined": "#ffffff",
+      "--color-navy": "#053975",
+      "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "#7adcb4",
+      "--wp--preset--color--vivid-purple": "#9b51e0",
+      "--wp--preset--gradient--blush-light-purple": "#ffceec",
+      "--wp--preset--color--pale-pink": "#f78da7",
+      "--color-sand": "#f6f3ee",
+      "--wp-bound-block-color": "#7a00df",
+      "--wp--preset--color--cyan-bluish-gray": "#abb8c3",
+      "--color-slate-500": "#64748b",
+      "--color-slate-900": "#0f172a",
+      "--wp--preset--gradient--electric-grass": "#caf880",
+      "--wp--preset--color--rose": "#c3364c",
+      "--wp--preset--gradient--blush-bordeaux": "#fecda5",
+      "--color-rose": "#c3364c",
+      "--color-slate-600": "#475569",
+      "--wp--preset--color--vivid-green-cyan": "#00d084",
+      "--wp--preset--shadow--deep": "#000000",
+      "--wp-editor-canvas-background": "#ddd",
+      "--color-teal": "#6ad0ca",
+      "--color-slate-300": "#cbd5e1",
+      "--wp-admin-theme-color": "#007cba",
+      "--wp--preset--color--luminous-vivid-orange": "#ff6900",
+      "--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple": "#0693e3",
+      "--wp--preset--color--navy": "#053975",
+      "--wp--preset--color--rose-dark": "#9e2a3c",
+      "--wp--preset--color--vivid-cyan-blue": "#0693e3",
+      "--wp--preset--shadow--natural": "#000000",
+      "--wp--preset--color--pale-cyan-blue": "#8ed1fc",
+      "--wp--preset--color--sand": "#f6f3ee",
+      "--color-navy-dark": "#032650",
+      "--wp--preset--gradient--luminous-dusk": "#ffcb70",
+      "--wp--preset--color--luminous-vivid-amber": "#fcb900",
+      "--wp-block-synced-color": "#7a00df",
+      "--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange": "#fcb900",
+      "--wp--preset--color--vivid-red": "#cf2e2e",
+      "--wp--preset--shadow--crisp": "#000000",
+      "--wp--preset--color--light-green-cyan": "#7bdcb5",
+      "--wp--preset--shadow--sharp": "#000000",
+      "--wp--preset--gradient--pale-ocean": "#fff5cb",
+      "--wp--preset--color--white": "#ffffff",
+      "--wp--preset--color--black": "#000000",
+      "--wp-admin-theme-color-darker-10": "#006ba1",
+      "--wp--preset--color--ink": "#384565",
+      "--wp--preset--gradient--luminous-vivid-orange-to-vivid-red": "#ff6900",
+      "--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray": "#eeeeee",
+      "--wp--preset--gradient--cool-to-warm-spectrum": "#4aeadc"
+    },
+    "gradients": [
+      {
+        "css": "linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 38%, rgba(255, 255, 255, 0.94) 48%, rgba(255, 255, 255, 0.55) 52%, rgba(255, 255, 255, 0.12) 56%, rgba(255, 255, 255, 0) 76%)",
+        "sampleColors": [
+          "#ffffff"
+        ]
+      },
+      {
+        "css": "linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0))",
+        "sampleColors": [
+          "#000000"
+        ]
+      }
+    ]
+  },
+  "logo": {
+    "status": "unconfirmed",
+    "reason": "confirm_failed",
+    "best": null,
+    "candidates": [
+      {
+        "selector": "img",
+        "href": "https://deckrite.com/wp-content/uploads/2026/10/deckrite-logo-scaled.png",
+        "type": "png",
+        "width": 2560,
+        "height": 687,
+        "svgContent": null,
+        "colors": [],
+        "isLight": false,
+        "isDark": false,
+        "needsDarkBackground": false,
+        "needsLightBackground": false,
+        "ownership": "first-party",
+        "headerScoped": true
+      },
+      {
+        "selector": "img",
+        "href": "https://deckrite.com/wp-content/uploads/2026/10/marideck-logo-1.png",
+        "type": "png",
+        "width": 227,
+        "height": 54,
+        "svgContent": null,
+        "colors": [],
+        "isLight": false,
+        "isDark": false,
+        "needsDarkBackground": false,
+        "needsLightBackground": false,
+        "ownership": "first-party"
+      },
+      {
+        "selector": "img",
+        "href": "https://deckrite.com/wp-content/uploads/2026/10/MacArthurLogos_Color_Horizontal-02.png?v=1793201663",
+        "type": "png?v=1793201663",
+        "width": 340,
+        "height": 57,
+        "svgContent": null,
+        "colors": [],
+        "isLight": false,
+        "isDark": false,
+        "needsDarkBackground": false,
+        "needsLightBackground": false,
+        "ownership": "first-party"
+      },
+      {
+        "selector": "img",
+        "href": "https://deckrite.com/wp-content/uploads/2026/10/MacArthurLogos_Color_Horizontal-02.png?v=1793201663",
+        "type": "png?v=1793201663",
+        "width": 340,
+        "height": 57,
+        "svgContent": null,
+        "colors": [],
+        "isLight": false,
+        "isDark": false,
+        "needsDarkBackground": false,
+        "needsLightBackground": false,
+        "ownership": "first-party"
+      },
+      {
+        "selector": "img",
+        "href": "https://deckrite.com/wp-content/uploads/2026/10/marideck-logo-1.png",
+        "type": "png",
+        "width": 227,
+        "height": 54,
+        "svgContent": null,
+        "colors": [],
+        "isLight": false,
+        "isDark": false,
+        "needsDarkBackground": false,
+        "needsLightBackground": false,
+        "ownership": "first-party"
+      },
+      {
+        "selector": "svg",
+        "href": null,
+        "type": "svg",
+        "width": 14,
+        "height": 14,
+        "svgContent": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>",
+        "colors": [
+          "#334155"
+        ],
+        "isLight": false,
+        "isDark": true,
+        "headerScoped": true,
+        "ownership": "first-party"
+      }
+    ]
+  },
+  "fonts": {
+    "computed": [
+      {
+        "family": "\"DM Sans\", system-ui, sans-serif",
+        "weights": [
+          "400",
+          "300",
+          "600",
+          "700",
+          "500"
+        ],
+        "source": "system"
+      },
+      {
+        "family": "Arial",
+        "weights": [
+          "400",
+          "600"
+        ],
+        "source": "web"
+      },
+      {
+        "family": "Poppins, sans-serif",
+        "weights": [
+          "600"
+        ],
+        "source": "web"
+      }
+    ],
+    "baseSizePx": 18.84
+  },
+  "confidence": {
+    "colorExtraction": 0.9,
+    "logoDetection": 0.2,
+    "fontDetection": 0.8
+  },
+  "screenshot": null,
+  "assets": {}
+}
