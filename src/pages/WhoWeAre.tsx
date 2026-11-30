@@ -3,33 +3,41 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { Broom, Boat, Drop, Footprints, House, ShieldCheck, Tree } from "@phosphor-icons/react";
 import * as A from "../assets/images";
-import heroImg from "../assets/generated/hero.jpg";
-import { Btn, Eyebrow, Reveal, SplitText } from "../components/anim";
+import { Btn, Eyebrow, Reveal, SplitText, ease } from "../components/anim";
 import CtaSection from "../components/CtaSection";
 import { useDocumentTitle } from "../lib/utils";
 
 function Hero() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
   return (
-    <section className="bg-white">
-      <div className="mx-auto grid site items-center gap-10 pb-14 pt-36 md:pt-40 lg:grid-cols-2 lg:gap-16 lg:pb-20 lg:pt-44">
-        <div>
-          <p className="text-sm font-semibold text-brand">Who We Are</p>
-          <h1 className="mt-4 max-w-[12ch] text-4xl font-semibold leading-[1.05] tracking-tight text-brand sm:text-5xl lg:text-6xl">
-            <SplitText text="One vinyl." delay={0.1} /><br />
-            <SplitText text="Decks, boats" delay={0.25} /><br />
-            <SplitText text="& RVs." delay={0.4} />
-          </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/70">
-            DeckRite LLC is a foremost supplier of vinyl flooring to the decking, marine and recreational vehicle industries.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Btn scrollTo="story">Our story</Btn>
-            <Btn variant="light" scrollTo="markets">Our markets</Btn>
-          </div>
-        </div>
-        <div className="relative min-h-[280px] overflow-hidden rounded-3xl shadow-[0_30px_60px_-30px_rgba(7,24,51,0.45)] sm:min-h-[380px] lg:min-h-[480px]">
-          <img src={A.whoHero} alt="Elevated waterproof DeckRite deck above a covered living space" className="absolute inset-0 h-full w-full object-cover" />
-        </div>
+    <section ref={ref} className="relative min-h-[max(92svh,620px)] overflow-hidden bg-ink">
+      <motion.div style={{ scale }} className="absolute inset-0">
+        <motion.img initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} transition={{ duration: 1.6, ease }}
+          src={A.whoHero} alt="Elevated waterproof DeckRite deck above a covered living space" className="h-full w-full object-cover" />
+      </motion.div>
+      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/40" />
+      <div className="grain absolute inset-0" />
+      <div className="relative z-10 mx-auto flex min-h-[inherit] site flex-col justify-center pb-16 pt-36 md:pb-24 md:pt-48 lg:pt-56">
+        <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, duration: 0.8 }}
+          className="mb-6 flex items-center gap-3 text-xs uppercase tracking-[0.35em] text-white/70">
+          <span className="h-px w-10 bg-brand" /> Who We Are
+        </motion.div>
+        <h1 className="max-w-[14ch] text-5xl font-extrabold leading-none tracking-tight text-white sm:text-7xl lg:text-[5.8rem] xl:text-[7rem] 2xl:text-[8.25rem]">
+          <SplitText text="One vinyl." delay={0.6} /><br />
+          <SplitText text="Decks, boats" delay={0.8} className="text-white/90" /><br />
+          <SplitText text="& RVs." delay={1.0} className="italic font-serif font-normal text-brand-light" />
+        </h1>
+        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4, duration: 0.8 }}
+          className="mt-8 max-w-xl text-lg leading-relaxed text-white/70">
+          DeckRite LLC is a foremost supplier of vinyl flooring to the decking, marine and recreational vehicle industries.
+        </motion.p>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6, duration: 0.8 }} className="mt-10 flex flex-wrap gap-4">
+          <Btn scrollTo="story">Our story</Btn>
+          <Btn variant="ghost" scrollTo="markets">Our markets</Btn>
+        </motion.div>
       </div>
     </section>
   );
@@ -86,7 +94,7 @@ function Story() {
           </Reveal>
           <Reveal delay={0.3}>
             <p className="mt-5 leading-relaxed text-ink/60">
-              DeckRite RV products are engineered to be rugged and functional, and to add a contemporary floor to the coach. We supply original equipment manufacturers for toy hauler garages, ramps, decks and interiors — including coaches built by Winnebago, Airstream and Rich Trailers.
+              DeckRite RV products are engineered to be rugged and functional, and to add a contemporary floor to the coach. We supply original equipment manufacturers for toy hauler garages, ramps and interiors.
             </p>
           </Reveal>
           <Reveal delay={0.4}>
@@ -117,8 +125,8 @@ const markets = [
     href: "https://marideck.net", external: true,
   },
   {
-    icon: Tree, name: "RV", brand: "DeckRite RV", img: heroImg,
-    desc: "ULTRA woven PVC, Shield RV and DeckRite Plank for office command trailers, shower combo trailers and compact campers.",
+    icon: Tree, name: "RV", brand: "DeckRite RV", img: A.whoRv,
+    desc: "ULTRA woven PVC, Shield RV and DeckRite Plank, supplied to OEM builders of towable trailers, fifth wheels and toy haulers.",
     href: "/application/interiors", external: false,
   },
 ];
@@ -171,7 +179,7 @@ function Markets() {
 
 const values = [
   { icon: Drop, t: "100% Waterproof", d: "A complete waterproof membrane — protection and walking surface in one." },
-  { icon: Footprints, t: "Slip Resistant", d: "Sure footing wet or dry, on decks, ramps and garage floors alike." },
+  { icon: Footprints, t: "Slip Resistant", d: "Sure footing wet or dry, on ramps and garage floors alike." },
   { icon: Broom, t: "Low Maintenance", d: "No annual staining or sealing. A broom or a wet mop — like a kitchen floor." },
   { icon: ShieldCheck, t: "Built to Last", d: "Virgin PVC with polymeric plasticizers for long-term flexibility and performance." },
 ];

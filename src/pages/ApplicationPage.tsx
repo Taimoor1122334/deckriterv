@@ -7,8 +7,9 @@ import SpecSheetLink from "../components/SpecSheetLink";
 import WarrantyLink from "../components/WarrantyLink";
 import { SITE } from "../data/site";
 import { scrollToId, useDocumentTitle } from "../lib/utils";
+import { useHeroCrowding } from "../lib/useHeroCrowding";
 import { APPLICATIONS, getApplication } from "../data/applications";
-import { Btn, Eyebrow, Reveal, SplitText } from "../components/anim";
+import { Btn, Eyebrow, Reveal, SplitText, ease } from "../components/anim";
 import CtaSection from "../components/CtaSection";
 import SwatchViewer from "../components/SwatchViewer";
 
@@ -16,29 +17,48 @@ import SwatchViewer from "../components/SwatchViewer";
 // the Application data object, so adding a 4th application = adding data.
 
 function Hero({ app }: { app: NonNullable<ReturnType<typeof getApplication>> }) {
+  const ref = useRef<HTMLElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const hintRef = useRef<HTMLDivElement>(null);
+  const { hideHint } = useHeroCrowding(ref, contentRef, hintRef);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
   return (
-    <section className="bg-white">
-      <div className="mx-auto grid site items-center gap-10 pb-14 pt-36 md:pt-40 lg:grid-cols-2 lg:gap-16 lg:pb-20 lg:pt-44">
-        <div>
-          <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-brand">
+    <section ref={ref} className="relative min-h-[max(92svh,620px)] overflow-hidden bg-ink">
+      <motion.div style={{ scale }} className="absolute inset-0">
+        <motion.img key={app.slug} initial={{ clipPath: "inset(0 0 100% 0)", scale: 1.06 }} animate={{ clipPath: "inset(0 0 0% 0)", scale: 1 }} transition={{ duration: 1.6, ease }}
+          src={app.hero} alt={app.product} className="h-full w-full object-cover" />
+      </motion.div>
+      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-ink/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/40" />
+      <div className="grain absolute inset-0" />
+
+      <div ref={contentRef} className="relative z-10 mx-auto flex min-h-[inherit] site flex-col justify-center pb-16 pt-36 md:pb-24 md:pt-48 lg:pt-56">
+        <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, duration: 0.8 }}>
+          <Link to="/" className="mb-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-white/60 transition hover:text-white">
             <ArrowLeft size={16} weight="bold" /> All applications
           </Link>
-          <p className="mt-6 text-sm font-semibold text-brand">{app.eyebrow}</p>
-          <h1 className="mt-3 max-w-[16ch] text-4xl font-semibold leading-[1.05] tracking-tight text-brand sm:text-5xl lg:text-6xl">
-            <SplitText text={app.title[0]} delay={0.1} /><br />
-            <SplitText text={app.title[1]} delay={0.25} /><br />
-            <SplitText text={app.title[2]} delay={0.4} />
-          </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/70">{app.tagline}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Btn scrollTo="colors">See colors</Btn>
-            <Btn variant="light" scrollTo="story">Why {app.product}</Btn>
-          </div>
-        </div>
-        <div className="relative min-h-[280px] overflow-hidden rounded-3xl shadow-[0_30px_60px_-30px_rgba(7,24,51,0.45)] sm:min-h-[380px] lg:min-h-[480px]">
-          <img key={app.slug} src={app.hero} alt={app.product} className="absolute inset-0 h-full w-full object-cover" />
-        </div>
+          <p className="mb-4 flex items-center gap-3 text-xs uppercase tracking-[0.35em] text-brand-light">
+            <span className="h-px w-10 bg-brand" /> {app.eyebrow}
+          </p>
+        </motion.div>
+        <h1 className="max-w-[16ch] text-5xl font-extrabold leading-none tracking-tight text-white sm:text-7xl lg:text-[5.6rem] xl:text-[6.8rem] 2xl:text-[8rem]">
+          <SplitText text={app.title[0]} delay={0.6} /><br />
+          <SplitText text={app.title[1]} delay={0.8} className="text-white/90" /><br />
+          <SplitText text={app.title[2]} delay={1.0} className="italic font-serif font-normal text-brand-light" />
+        </h1>
+        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4, duration: 0.8 }}
+          className="mt-8 max-w-xl text-lg leading-relaxed text-white/70">{app.tagline}</motion.p>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6, duration: 0.8 }} className="mt-10 flex flex-wrap gap-4">
+          <Btn scrollTo="colors">See colors</Btn>
+          <Btn variant="ghost" scrollTo="story">Why {app.product}</Btn>
+        </motion.div>
       </div>
+
+      <motion.div ref={hintRef} style={{ visibility: hideHint ? "hidden" : "visible" }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }}
+        className="absolute bottom-8 left-6 flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-white/50 md:left-1/2 md:-translate-x-1/2">
+        <div className="relative h-10 w-px overflow-hidden bg-white/20"><motion.span animate={{ y: [-40, 40] }} transition={{ repeat: Infinity, duration: 1.6 }} className="absolute h-4 w-px bg-brand" /></div>Scroll
+      </motion.div>
     </section>
   );
 }
@@ -178,7 +198,7 @@ function Lifestyle({ app }: { app: NonNullable<ReturnType<typeof getApplication>
 
 function Colors({ app }: { app: NonNullable<ReturnType<typeof getApplication>> }) {
   return (
-    <section id="colors" className="relative bg-ink py-24 text-white md:py-28">
+    <section id="colors" className="relative overflow-hidden bg-ink py-24 text-white md:py-28">
       <div className="grain absolute inset-0" />
       <div className="relative mx-auto site">
         <div className="mb-12 grid items-end gap-6 md:grid-cols-2">

@@ -7,7 +7,7 @@ export type Swatch = { name: string; group?: string; thumb: string; img: string;
 
 // Large color sample + thumbnail rail. Click a thumb to load it; hover the
 // sample for a light close-up, without cropping the color into a thin strip.
-export default function SwatchViewer({ swatches, thumbsPerRow = 3 }: { swatches: Swatch[]; thumbsPerRow?: number; wide?: boolean }) {
+export default function SwatchViewer({ swatches, thumbsPerRow = 3, wide = false }: { swatches: Swatch[]; thumbsPerRow?: number; wide?: boolean }) {
   const [active, setActive] = useState(0);
   const [zoom, setZoom] = useState({ x: 50, y: 50, on: false });
   const p = swatches[active];
@@ -16,21 +16,21 @@ export default function SwatchViewer({ swatches, thumbsPerRow = 3 }: { swatches:
     setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100, on: true });
   };
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(17rem,0.8fr)] lg:gap-10">
+    <div className="grid gap-6 lg:grid-cols-[1.45fr_1fr] lg:gap-10">
       <Reveal>
         <div
           onMouseMove={move}
           onMouseLeave={() => setZoom((z) => ({ ...z, on: false }))}
-          className="group relative aspect-[4/3] max-h-[34rem] w-full cursor-crosshair overflow-hidden bg-black ring-1 ring-white/10"
+          className="group relative aspect-[4/3] min-h-[420px] w-full cursor-crosshair overflow-hidden bg-black ring-1 ring-white/10 shadow-[0_50px_100px_-30px_rgba(0,0,0,0.8)] md:min-h-[520px] xl:min-h-[640px] 2xl:min-h-[760px]"
         >
           <AnimatePresence mode="popLayout">
-            <motion.div key={p.name} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] as const }} className="absolute inset-0">
+            <motion.div key={p.name} initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as const }} className="absolute inset-0">
               <img
                 src={p.img}
                 alt={`${p.name} flooring swatch`}
                 draggable={false}
                 className="absolute inset-0 h-full w-full select-none object-cover"
-                style={{ transform: `scale(${zoom.on ? 1.12 : 1})`, transformOrigin: `${zoom.x}% ${zoom.y}%`, transition: "transform 0.45s cubic-bezier(.22,1,.36,1)" }}
+                style={{ transform: `scale(${zoom.on ? 1.45 : 1})`, transformOrigin: `${zoom.x}% ${zoom.y}%`, transition: "transform 0.45s cubic-bezier(.22,1,.36,1)" }}
               />
             </motion.div>
           </AnimatePresence>
@@ -52,18 +52,17 @@ export default function SwatchViewer({ swatches, thumbsPerRow = 3 }: { swatches:
         </div>
       </Reveal>
 
-      <div className="flex max-h-[28rem] flex-col lg:sticky lg:top-36 lg:h-[min(34rem,calc(100svh-10rem))] lg:max-h-[min(34rem,calc(100svh-10rem))]">
+      <div className="flex flex-col">
         <AnimatePresence mode="wait">
-          <motion.div key={p.name} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] as const }} className="shrink-0">
+          <motion.div key={p.name} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] as const }}>
             <div className="text-3xl font-bold text-white md:text-4xl">{p.name}</div>
             {p.group && <div className="mt-2 text-xs uppercase tracking-[0.3em] text-white/40">{p.group}</div>}
           </motion.div>
         </AnimatePresence>
-        <div className="mt-5 min-h-0 flex-1 overflow-y-auto overscroll-contain pr-2 [scrollbar-color:rgba(255,255,255,0.35)_transparent] [scrollbar-width:thin]">
-          <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${Math.min(thumbsPerRow, 2)}, minmax(0,1fr))` }}>
+        <div className="mt-6 grid gap-3" style={{ gridTemplateColumns: `repeat(${Math.min(thumbsPerRow, 2)}, minmax(0,1fr))` }}>
           {swatches.map((t, i) => (
             <button key={t.name} onClick={() => setActive(i)} className={`group relative block text-left transition ${active === i ? "" : "opacity-70 hover:opacity-100"}`}>
-              <div className="relative aspect-[4/3] overflow-hidden ring-1 ring-white/10">
+              <div className={`relative aspect-[4/3] min-h-[120px] overflow-hidden ring-1 ring-white/10 ${wide ? "" : ""}`}>
                 <img src={t.thumb} alt={`${t.name} swatch`} className="absolute inset-0 h-full w-full object-cover" />
                 {active === i && <motion.span layoutId="swRing" className="absolute inset-0 ring-2 ring-inset ring-brand-light" transition={{ type: "spring", stiffness: 300, damping: 30 }} />}
               </div>
@@ -73,7 +72,6 @@ export default function SwatchViewer({ swatches, thumbsPerRow = 3 }: { swatches:
               </div>
             </button>
           ))}
-          </div>
         </div>
       </div>
     </div>

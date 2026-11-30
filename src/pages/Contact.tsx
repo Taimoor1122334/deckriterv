@@ -5,7 +5,7 @@ import {
   ArrowRight, ArrowUpRight, ArrowsClockwise, BookOpen, Broom, ChatCircleDots, ChatText, CircleNotch, Lightning, MapPin,
   NavigationArrow, PaperPlaneTilt, Phone, Question, SealCheck, Factory, WarningCircle, type Icon,
 } from "@phosphor-icons/react";
-import { chartSwatch as C } from "../assets/chartSwatches";
+import * as A from "../assets/images";
 import { ADDRESS_LINE, MAPS, SITE, type ContactTopic } from "../data/site";
 import { Btn, Eyebrow, Reveal, SplitText, ease } from "../components/anim";
 import BrochureLink from "../components/BrochureLink";
@@ -19,12 +19,12 @@ const TOPICS: Topic[] = [
   {
     id: "oem", label: "OEM inquiry", icon: Factory, title: "OEM inquiry", cta: "Contact OEM sales",
     blurb: "Specifications, samples and flooring programs for RV manufacturers.",
-    tip: `Call toll free ${SITE.phone.pretty}, or send the coach type and application — toy hauler ramp, deck, garage or interior.`,
+    tip: `Call toll free ${SITE.phone.pretty}, or send the coach type and application — toy hauler ramp, garage or interior.`,
   },
   {
     id: "product", label: "Product question", icon: ChatCircleDots, title: "Product question", cta: "Ask a question",
     blurb: "Applications, colors, installation or a tough clean-up project.",
-    tip: "Tell us what you are working on (interior, garage, ramp or deck) and which product you have in mind.",
+    tip: "Tell us what you are working on (interior, garage or ramp) and which product you have in mind.",
   },
   {
     id: "warranty", label: "Warranty", icon: SealCheck, title: "Warranty", cta: "Ask about warranty",
@@ -32,9 +32,9 @@ const TOPICS: Topic[] = [
     tip: "Include your RV description and date of purchase. The full terms, conditions and limitations are in the warranty PDF.",
   },
   {
-    id: "brochure", label: "Color chart", icon: BookOpen, title: "Color chart", cta: "View color chart",
-    blurb: "Each flooring type and its colors, in one PDF.",
-    tip: "Open the DeckRite RV color chart now, or leave your name and email and we will send a copy.",
+    id: "brochure", label: "Brochure", icon: BookOpen, title: "Brochure", cta: "View brochure",
+    blurb: "Every DeckRite RV product, in one PDF.",
+    tip: "Open the DeckRite RV brochure now, or leave your name and email and we will send a copy.",
   },
   {
     id: "other", label: "Something else", icon: ChatText, title: "Something else", cta: "Get in touch",
@@ -42,16 +42,16 @@ const TOPICS: Topic[] = [
   },
 ];
 const topicOf = (id: ContactTopic) => TOPICS.find((t) => t.id === id)!;
-const BROCHURE_MSG = "Please send me the DeckRite RV color chart.";
+const BROCHURE_MSG = "Please send me the DeckRite RV brochure.";
 
 /* ------------------------------------------------------------------ hero -- */
 const FLOATERS = [
-  { img: C.juteTan, cls: "right-[7%] top-[16%] w-44 rotate-[8deg]", depth: 36, dur: 7 },
-  { img: C.blackRaisedCoin, cls: "right-[27%] top-[26%] w-32 -rotate-[10deg]", depth: 18, dur: 6 },
-  { img: C.grayPlank, cls: "right-[13%] top-[48%] w-40 -rotate-[4deg]", depth: 48, dur: 8 },
-  { img: C.colonial, cls: "right-[33%] top-[58%] w-24 rotate-[14deg]", depth: 14, dur: 5.5 },
-  { img: C.blackDiamond, cls: "right-[3%] top-[70%] w-28 rotate-[18deg]", depth: 26, dur: 6.5 },
-  { img: C.brownPlank, cls: "right-[22%] top-[14%] w-24 -rotate-[16deg]", depth: 12, dur: 7.5 },
+  { img: A.swTanJuteThumb, cls: "right-[7%] top-[16%] w-44 rotate-[8deg]", depth: 36, dur: 7 },
+  { img: A.swRaisedBlackCoinThumb, cls: "right-[27%] top-[26%] w-32 -rotate-[10deg]", depth: 18, dur: 6 },
+  { img: A.swGrayPlankThumb, cls: "right-[13%] top-[48%] w-40 -rotate-[4deg]", depth: 48, dur: 8 },
+  { img: A.swColonialThumb, cls: "right-[33%] top-[58%] w-24 rotate-[14deg]", depth: 14, dur: 5.5 },
+  { img: A.swBlackDiamondThumb, cls: "right-[3%] top-[70%] w-28 rotate-[18deg]", depth: 26, dur: 6.5 },
+  { img: A.swBrownPlankThumb, cls: "right-[22%] top-[14%] w-24 -rotate-[16deg]", depth: 12, dur: 7.5 },
 ];
 
 function Floater({ f, mx, my, i }: { f: (typeof FLOATERS)[number]; mx: MotionValue<number>; my: MotionValue<number>; i: number }) {
@@ -68,6 +68,16 @@ function Floater({ f, mx, my, i }: { f: (typeof FLOATERS)[number]; mx: MotionVal
   );
 }
 
+function Chars({ text, delay = 0, className = "" }: { text: string; delay?: number; className?: string }) {
+  return (
+    <span className={`inline-flex overflow-hidden pb-[0.06em] ${className}`}>
+      {text.split("").map((c, i) => (
+        <motion.span key={i} initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ delay: delay + i * 0.04, duration: 0.7, ease }} className="inline-block">{c}</motion.span>
+      ))}
+    </span>
+  );
+}
+
 function Hero() {
   const mx = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
   const my = useSpring(useMotionValue(0), { stiffness: 60, damping: 18 });
@@ -77,35 +87,43 @@ function Hero() {
     my.set((e.clientY - r.top) / r.height - 0.5);
   };
   return (
-    <section onMouseMove={onMove} className="relative overflow-hidden bg-white pb-16 pt-36 md:pb-20 md:pt-40 lg:pt-44">
-      <div className="pointer-events-none absolute inset-0 hidden lg:block">
+    <section onMouseMove={onMove} className="relative overflow-hidden bg-ink pb-24 pt-36 md:pb-28 md:pt-48 lg:min-h-[100svh] lg:pt-56">
+      <div className="grain absolute inset-0" />
+      <div className="pointer-events-none absolute -left-40 top-20 h-[520px] w-[520px] rounded-full bg-brand/25 blur-[150px]" />
+      <div className="pointer-events-none absolute inset-0 hidden md:block">
         {FLOATERS.map((f, i) => <Floater key={i} f={f} mx={mx} my={my} i={i} />)}
       </div>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/10" />
 
       <div className="relative mx-auto site">
-        <div className="max-w-xl">
-        <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.6 }}
-          className="text-sm font-semibold text-brand">Contact Us</motion.p>
-        <h1 className="mt-4 max-w-[14ch] text-4xl font-semibold leading-[1.05] tracking-tight text-brand sm:text-5xl lg:text-6xl">
-          <SplitText text="Let's talk" delay={0.15} /><br />
-          <SplitText text="about your floors." delay={0.3} />
+        <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4, duration: 0.8 }}
+          className="mb-6 flex items-center gap-3 text-xs uppercase tracking-[0.35em] text-white/70">
+          <span className="h-px w-10 bg-brand" /> Contact Us
+        </motion.p>
+        <h1 className="max-w-[16ch] text-5xl font-extrabold leading-none tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl">
+          <SplitText text="Let's talk" delay={0.5} /><br />
+          <SplitText text="about your" delay={0.65} className="text-white/90" /> <SplitText text="floors." delay={0.8} className="font-serif italic font-normal text-brand-light" />
         </h1>
-        <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.6 }}
-          className="mt-5 max-w-lg text-lg leading-relaxed text-ink/70">
+        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.0, duration: 0.8 }}
+          className="mt-6 max-w-lg text-lg leading-relaxed text-white/65">
           Specifying a floor, choosing a product or checking a warranty? The DeckRite RV team in North Little Rock, Arkansas works directly with OEM partners.
         </motion.p>
 
-        <a href={SITE.phone.href} className="group mt-8 inline-block" aria-label={`Call toll free ${SITE.phone.pretty}`}>
-          <span className="block text-sm font-semibold text-ink/50">Call toll free</span>
-          <span className="mt-1 block text-3xl font-semibold tracking-tight text-brand sm:text-4xl">{SITE.phone.vanity}</span>
-          <span className="mt-2 block text-sm text-ink/55">{SITE.phone.pretty}</span>
+        <a href={SITE.phone.href} className="group mt-12 inline-block" aria-label={`Call toll free ${SITE.phone.pretty}`}>
+          <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }} className="block text-[11px] uppercase tracking-[0.35em] text-white/50">Call toll free</motion.span>
+          <span className="mt-2 flex flex-wrap items-baseline text-[2.6rem] font-extrabold leading-none tracking-tight text-white sm:text-7xl lg:text-[6.5rem]">
+            <Chars text="888-450-" delay={1.15} />
+            <Chars text="DECK" delay={1.5} className="font-serif font-normal italic text-brand-light" />
+          </span>
+          <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.9 }} className="mt-4 flex items-center gap-3 text-sm text-white/55">
+            <span className="h-px w-10 bg-brand transition-all duration-500 group-hover:w-24" /> {SITE.phone.pretty} · tap to call
+          </motion.span>
         </a>
 
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.6 }} className="mt-8 flex flex-wrap gap-3">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.0, duration: 0.8 }} className="mt-10 flex flex-wrap gap-4">
           <Btn scrollTo="form">Send a message</Btn>
-          <Btn variant="light" href={MAPS.directions} external>Get directions</Btn>
+          <Btn variant="ghost" href={MAPS.directions} external>Get directions</Btn>
         </motion.div>
-        </div>
       </div>
     </section>
   );
@@ -267,7 +285,7 @@ function ContactForm({ topic, setTopic }: { topic: ContactTopic; setTopic: (t: C
               <motion.path d="M25 41 l10 10 l20 -22" fill="none" stroke="#9b1c1f" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.6, duration: 0.5, ease }} />
             </svg>
             <h3 className="mt-8 text-3xl font-extrabold text-ink">Thanks, {firstName}!</h3>
-            <p className="mt-3 max-w-sm text-ink/60">{brochure ? "Your request for the DeckRite RV color chart is on its way." : "Your message is on its way to the DeckRite RV team."}</p>
+            <p className="mt-3 max-w-sm text-ink/60">{brochure ? "Your request for the DeckRite RV brochure is on its way." : "Your message is on its way to the DeckRite RV team."}</p>
             <a href={SITE.phone.href} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand"><Phone size={16} weight="duotone" /> Prefer to talk? Call {SITE.phone.vanity}</a>
             <button type="button" onClick={reset} className="mt-10 text-xs font-semibold uppercase tracking-[0.25em] text-ink/45 transition hover:text-ink">Send another message</button>
           </motion.div>
@@ -332,7 +350,7 @@ function ContactForm({ topic, setTopic }: { topic: ContactTopic; setTopic: (t: C
                 {status === "sending"
                   ? <CircleNotch size={18} weight="bold" className="relative animate-spin" />
                   : <PaperPlaneTilt size={18} weight="duotone" className="relative transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />}
-                <span className="relative">{status === "sending" ? "Sending…" : brochure ? "Send me the color chart" : "Send message"}</span>
+                <span className="relative">{status === "sending" ? "Sending…" : brochure ? "Send me the brochure" : "Send message"}</span>
               </button>
             </div>
           </motion.form>
@@ -360,7 +378,7 @@ function FormSection({ topic, setTopic }: { topic: ContactTopic; setTopic: (t: C
               <p className="mt-3 leading-relaxed text-ink/70">{t.tip}</p>
               {topic === "oem" && <a href={SITE.phone.href} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand"><Phone size={16} weight="duotone" /> Call {SITE.phone.pretty}</a>}
               {topic === "warranty" && <WarrantyLink className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand"><SealCheck size={16} weight="duotone" /> View the warranty (PDF)</WarrantyLink>}
-              {topic === "brochure" && <BrochureLink className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand"><BookOpen size={16} weight="duotone" /> View the color chart (PDF)</BrochureLink>}
+              {topic === "brochure" && <BrochureLink className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand"><BookOpen size={16} weight="duotone" /> View the brochure (PDF)</BrochureLink>}
             </motion.div>
           </AnimatePresence>
 

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BookOpen, Broom, FilePdf, MapPin, Phone, SealCheck } from "@phosphor-icons/react";
+import { ArrowUpRight, BookOpen, Broom, FilePdf, MapPin, Phone, SealCheck } from "@phosphor-icons/react";
 import { ADDRESS_LINE, MAPS, SITE, contactLink } from "../data/site";
 import BrochureLink from "./BrochureLink";
 import CareSheetLink from "./CareSheetLink";
@@ -7,11 +7,6 @@ import SpecSheetLink from "./SpecSheetLink";
 import WarrantyLink from "./WarrantyLink";
 import SocialLinks from "./SocialLinks";
 import Logo from "./Logo";
-
-const FAMILY = [
-  { name: "DeckRite", href: "https://deckrite.com", src: new URL("../assets/family/deckrite-light.png", import.meta.url).href },
-  { name: "MariDeck", href: "https://marideck.net", src: new URL("../assets/family/marideck-light.png", import.meta.url).href },
-];
 
 const linkCls = "text-white/60 transition hover:text-white";
 
@@ -22,7 +17,7 @@ export default function Footer() {
         <div className="grid gap-12 border-b border-white/10 pb-14 lg:grid-cols-[1.3fr_2fr]">
           <div>
             <Link to="/" className="inline-block" aria-label="DeckRite RV home"><Logo variant="footer" /></Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed">Rugged, functional vinyl flooring with comfort and contemporary style for RV interiors, toy hauler garages, trailers, ramps and decks.</p>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed">Rugged, functional vinyl flooring with comfort and contemporary style for RV interiors, toy hauler garages, trailers and ramps.</p>
             <div className="mt-8 space-y-3 text-sm">
               <a href={SITE.phone.href} className="flex items-center gap-3 text-white transition hover:text-brand-light">
                 <Phone size={18} weight="duotone" className="text-brand-light" />
@@ -41,7 +36,7 @@ export default function Footer() {
               <span className="mb-1 text-xs uppercase tracking-widest text-white/35">Applications</span>
               <Link to="/application/interiors" className={linkCls}>Interiors</Link>
               <Link to="/application/sport-utility" className={linkCls}>Sport / Utility Trailers</Link>
-              <Link to="/application/ramp-deck" className={linkCls}>Ramp / Deck</Link>
+              <Link to="/application/ramp-deck" className={linkCls}>Ramps</Link>
             </div>
             <div className="flex flex-col gap-3">
               <span className="mb-1 text-xs uppercase tracking-widest text-white/35">Company</span>
@@ -64,19 +59,19 @@ export default function Footer() {
                 <Broom size={15} weight="duotone" className="text-brand-light" /> Care & maintenance
               </CareSheetLink>
               <BrochureLink className={`${linkCls} inline-flex items-center gap-2`}>
-                <BookOpen size={15} weight="duotone" className="text-brand-light" /> Color chart
+                <BookOpen size={15} weight="duotone" className="text-brand-light" /> Brochure
               </BrochureLink>
               <Link {...contactLink("oem")} className={linkCls}>OEM Inquiry</Link>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-6 pt-8 md:flex-row md:items-center">
-          <span className="text-xs">© {new Date().getFullYear()} {SITE.company}. All rights reserved.</span>
-          <span className="flex items-center gap-8">
-            {FAMILY.map((brand) => (
-              <a key={brand.name} href={brand.href} target="_blank" rel="noopener noreferrer" aria-label={brand.name} className="opacity-80 transition hover:opacity-100">
-                <img src={brand.src} alt="" className="h-7 w-auto" />
+        <div className="flex flex-col justify-between gap-4 pt-8 text-xs md:flex-row">
+          <span>© {new Date().getFullYear()} {SITE.company}. All rights reserved.</span>
+          <span className="flex gap-6">
+            {SITE.sister.map((s) => (
+              <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 transition hover:text-white">
+                {s.name} <ArrowUpRight size={12} />
               </a>
             ))}
           </span>

@@ -9,14 +9,14 @@ export const FAQS: Faq[] = [
     id: "applications",
     topic: "Applications",
     q: "Does DeckRite RV provide flooring products for various RV applications?",
-    a: "Yes. Depending on the application project you have, DeckRite RV likely has a product to meet your needs. Shield RV is great for more rugged applications that may require optimal slip resistance. DeckRite Plank is ideal for ramps, decks and inside toy hauler garages. The DeckRite Ultra products give the living areas of your RV a look and feel few can compare with.",
+    a: "Yes. Depending on the application project you have, DeckRite RV likely has a product to meet your needs. Shield RV is great for more rugged applications that may require optimal slip resistance. DeckRite Plank is ideal for ramps and inside toy hauler garages. The DeckRite Ultra products give the living areas of your RV a look and feel few can compare with.",
     visual: "products",
   },
   {
     id: "availability",
     topic: "Availability",
     q: "Who is DeckRite RV flooring supplied to?",
-    a: "DeckRite RV supplies flooring to original equipment manufacturers, including coaches such as those built by Winnebago, Airstream and Rich Trailers. Online listing is limited to two authorized retailers. For specifications or an OEM program, call DeckRite toll free (888) 450-3325.",
+    a: "DeckRite RV supplies flooring to original equipment manufacturers. Online listing is limited to two authorized retailers. For specifications or an OEM program, call DeckRite toll free (888) 450-3325.",
     visual: "retailers",
   },
   {

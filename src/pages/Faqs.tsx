@@ -1,13 +1,11 @@
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight, ArrowUpRight, ArrowsHorizontal, BookOpen, Broom, Check, DownloadSimple, Drop, Eye, FilePdf, Knife,
   PaintRoller, Phone, Plus, Ruler,
 } from "@phosphor-icons/react";
 import * as A from "../assets/images";
-import { chartSwatch as C } from "../assets/chartSwatches";
-import faqOwner from "../assets/generated/faq-owner.jpg";
 import { FAQS, splitVerdict, type Faq } from "../data/faqs";
 import { SITE, WARRANTY_FACTS, contactLink } from "../data/site";
 import { Btn, Eyebrow, Reveal, SplitText, ease } from "../components/anim";
@@ -22,47 +20,58 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 /* ------------------------------------------------------------------ hero -- */
 function Hero({ onPick }: { onPick: (i: number) => void }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
   return (
-    <section className="relative overflow-hidden bg-white">
-      <div className="relative mx-auto grid site items-center gap-10 pb-14 pt-36 md:pt-40 lg:grid-cols-2 lg:gap-16 lg:pb-20 lg:pt-44">
-        <div className="relative z-10 flex flex-col justify-center">
-          <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.6 }}
-            className="text-sm font-semibold text-brand">FAQs</motion.p>
-          <h1 className="mt-4 max-w-[12ch] text-4xl font-semibold leading-[1.05] tracking-tight text-brand sm:text-5xl lg:text-6xl">
-            <SplitText text="Questions?" delay={0.15} /><br />
-            <SplitText text="Straight" delay={0.3} /><br />
-            <SplitText text="answers." delay={0.45} />
+    <section ref={ref} className="relative overflow-hidden bg-ink">
+      <div className="grain absolute inset-0" />
+      <div className="pointer-events-none absolute -left-40 top-1/3 h-[480px] w-[480px] rounded-full bg-brand/20 blur-[140px]" />
+      <div className="relative grid lg:min-h-[100svh] lg:grid-cols-2">
+        <div className="site relative z-10 flex flex-col justify-center pb-14 pt-36 md:pt-48 lg:w-full lg:pb-28 lg:pt-56 lg:pr-14">
+          <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4, duration: 0.8 }}
+            className="mb-6 flex items-center gap-3 text-xs uppercase tracking-[0.35em] text-white/70">
+            <span className="h-px w-10 bg-brand" /> FAQs
+          </motion.p>
+          <h1 className="max-w-[12ch] text-5xl font-extrabold leading-none tracking-tight text-white sm:text-7xl lg:text-[5.4rem] xl:text-[6.5rem] 2xl:text-[7.5rem]">
+            <SplitText text="Questions?" delay={0.5} /><br />
+            <SplitText text="Straight" delay={0.7} className="text-white/90" /><br />
+            <SplitText text="answers." delay={0.9} className="font-serif italic font-normal text-brand-light" />
           </h1>
-          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.6 }}
-            className="mt-5 max-w-md text-lg leading-relaxed text-ink/70">
+          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 0.8 }}
+            className="mt-8 max-w-md text-lg leading-relaxed text-white/65">
             The questions we hear most, from choosing a product to cleaning, installing and seaming it.
           </motion.p>
-          <motion.ol initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75, duration: 0.6 }}
-            className="mt-8 grid max-w-lg border-t border-ink/10 sm:grid-cols-2 sm:gap-x-8">
+          <motion.ol initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4, duration: 0.8 }}
+            className="mt-10 grid max-w-lg border-t border-white/10 sm:grid-cols-2 sm:gap-x-8">
             {FAQS.map((f, i) => (
               <li key={f.id}>
-                <button type="button" onClick={() => onPick(i)} className="group flex w-full items-center justify-between gap-4 border-b border-ink/10 py-3.5 text-left">
+                <button type="button" onClick={() => onPick(i)} className="group flex w-full items-center justify-between gap-4 border-b border-white/10 py-3.5 text-left">
                   <span className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs text-brand">{pad(i + 1)}</span>
-                    <span className="text-sm font-semibold text-ink/75 transition group-hover:text-brand">{f.topic}</span>
+                    <span className="font-mono text-xs text-brand-light">{pad(i + 1)}</span>
+                    <span className="text-sm font-semibold text-white/75 transition group-hover:text-white">{f.topic}</span>
                   </span>
-                  <ArrowRight size={14} weight="bold" className="text-ink/30 transition group-hover:translate-x-1 group-hover:text-brand" />
+                  <ArrowRight size={14} weight="bold" className="text-white/30 transition group-hover:translate-x-1 group-hover:text-brand-light" />
                 </button>
               </li>
             ))}
           </motion.ol>
         </div>
 
-        <div>
-          <img src={faqOwner} alt="A camper owner sitting inside a compact trailer, with woven vinyl flooring in view" className="h-auto w-full rounded-3xl" />
-          <motion.a href={SITE.phone.href} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.5, ease }}
-            className="group mt-4 flex items-center gap-3 rounded-2xl border border-ink/10 bg-white p-4 shadow-sm">
+        <div className="relative h-[68vh] lg:h-auto">
+          <motion.div initial={{ clipPath: "inset(0 0 0 100%)" }} animate={{ clipPath: "inset(0 0 0 0%)" }} transition={{ duration: 1.4, ease, delay: 0.2 }} className="absolute inset-0 overflow-hidden">
+            <motion.img style={{ scale: imgScale }} src={A.faqHero} alt="A smiling RV owner sitting inside his camper" className="h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-b from-ink via-transparent to-transparent lg:bg-gradient-to-r" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
+          </motion.div>
+          <motion.a href={SITE.phone.href} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6, duration: 0.8, ease }}
+            className="group absolute bottom-8 left-6 right-6 flex items-center gap-4 border border-white/15 bg-ink/70 p-5 backdrop-blur-xl sm:left-auto sm:right-8 sm:w-80 lg:bottom-12">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-white"><Phone size={22} weight="duotone" /></span>
             <span>
-              <span className="block text-[10px] uppercase tracking-[0.3em] text-ink/45">Can't find your answer?</span>
-              <span className="block text-xl font-semibold tracking-wide text-brand">{SITE.phone.vanity}</span>
+              <span className="block text-[10px] uppercase tracking-[0.3em] text-white/50">Can't find your answer?</span>
+              <span className="block text-xl font-extrabold tracking-wide text-white">{SITE.phone.vanity}</span>
             </span>
-            <ArrowUpRight size={18} className="ml-auto text-brand/50 transition group-hover:rotate-45 group-hover:text-brand" />
+            <ArrowUpRight size={18} className="ml-auto text-white/40 transition group-hover:rotate-45 group-hover:text-white" />
           </motion.a>
         </div>
       </div>
@@ -72,9 +81,9 @@ function Hero({ onPick }: { onPick: (i: number) => void }) {
 
 /* --------------------------------------------------------- answer visuals -- */
 const PRODUCTS = [
-  { name: "Shield RV", note: "Rugged, slip-resistant", to: "/application/sport-utility", img: C.blackRaisedCoin },
-  { name: "DeckRite Plank", note: "Ramps, decks & garages", to: "/application/ramp-deck", img: C.grayPlank },
-  { name: "DeckRite ULTRA", note: "RV living areas", to: "/application/interiors", img: C.juteTan },
+  { name: "Shield RV", note: "Rugged, slip-resistant", to: "/application/sport-utility", img: A.swRaisedBlackCoinThumb },
+  { name: "DeckRite Plank", note: "Ramps & garages", to: "/application/ramp-deck", img: A.swGrayPlankThumb },
+  { name: "DeckRite ULTRA", note: "RV living areas", to: "/application/interiors", img: A.swTanJuteThumb },
 ];
 const TOOLS = [
   { icon: Knife, label: "Utility knife" },
@@ -173,7 +182,7 @@ function Visual({ faq }: { faq: Faq }) {
             </div>
             <div className="relative h-24 overflow-hidden bg-white/5 ring-1 ring-white/15">
               <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.4, ease, delay: 0.25 }}
-                className="absolute inset-0 origin-left bg-cover bg-center" style={{ backgroundImage: `url(${C.grayPlank})` }} />
+                className="absolute inset-0 origin-left bg-cover bg-center" style={{ backgroundImage: `url(${A.swGrayPlankHd})` }} />
               <motion.div initial={{ left: "0%" }} animate={{ left: "100%" }} transition={{ duration: 1.4, ease, delay: 0.25 }}
                 className="absolute top-0 h-full w-4 -translate-x-full bg-gradient-to-r from-transparent to-black/60" />
             </div>
@@ -334,11 +343,11 @@ function Warranty() {
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand/15 text-brand-light"><BookOpen size={28} weight="duotone" /></span>
               <div>
                 <div className="text-xl font-bold">Prefer everything in one place?</div>
-                <div className="mt-1 text-white/55">Open the DeckRite RV color chart. It shows each flooring type and its colors.</div>
+                <div className="mt-1 text-white/55">Open the DeckRite RV brochure.</div>
               </div>
             </div>
             <span className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-brand-light">
-              View color chart <ArrowRight size={16} weight="bold" className="transition group-hover:translate-x-1" />
+              View brochure <ArrowRight size={16} weight="bold" className="transition group-hover:translate-x-1" />
             </span>
           </BrochureLink>
         </Reveal>
