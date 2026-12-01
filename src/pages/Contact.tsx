@@ -97,8 +97,8 @@ function Hero() {
 
       <div className="relative mx-auto site">
         <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4, duration: 0.8 }}
-          className="mb-6 flex items-center gap-3 text-xs uppercase tracking-[0.35em] text-white/70">
-          <span className="h-px w-10 bg-brand" /> Contact Us
+          className="mb-6 text-sm font-semibold tracking-wide text-brand-light">
+          Contact Us
         </motion.p>
         <h1 className="max-w-[16ch] text-5xl font-extrabold leading-none tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl">
           <SplitText text="Let's talk" delay={0.5} /><br />

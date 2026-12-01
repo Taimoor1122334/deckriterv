@@ -38,8 +38,8 @@ function Hero({ app }: { app: NonNullable<ReturnType<typeof getApplication>> }) 
           <Link to="/" className="mb-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-white/60 transition hover:text-white">
             <ArrowLeft size={16} weight="bold" /> All applications
           </Link>
-          <p className="mb-4 flex items-center gap-3 text-xs uppercase tracking-[0.35em] text-brand-light">
-            <span className="h-px w-10 bg-brand" /> {app.eyebrow}
+          <p className="mb-4 text-sm font-semibold tracking-wide text-brand-light">
+            {app.eyebrow}
           </p>
         </motion.div>
         <h1 className="max-w-[16ch] text-5xl font-extrabold leading-none tracking-tight text-white sm:text-7xl lg:text-[5.6rem] xl:text-[6.8rem] 2xl:text-[8rem]">
@@ -154,8 +154,8 @@ function Banner({ app }: { app: NonNullable<ReturnType<typeof getApplication>> }
       <div className="grain absolute inset-0" />
       <div className="relative mx-auto flex h-full site items-end pb-12">
         <Reveal>
-          <p className="flex items-center gap-3 text-xs uppercase tracking-[0.35em] text-white/80">
-            <span className="h-px w-10 bg-brand-light" /> {app.bannerCaption}
+          <p className="text-sm font-semibold tracking-wide text-white/90">
+            {app.bannerCaption}
           </p>
         </Reveal>
       </div>
@@ -279,7 +279,7 @@ function Related() {
                 <div className="absolute inset-x-0 bottom-0 p-7">
                   <div className="font-mono text-xs text-white/60">0{i + 1}</div>
                   <h3 className="mt-2 text-2xl font-bold text-white">{a.product}</h3>
-                  <span className="mt-3 inline-flex items-center gap-2 border-b border-brand-light pb-1 text-sm font-semibold text-brand-light">
+                  <span className="mt-3 inline-flex items-center gap-2 border-b border-white/70 pb-1 text-sm font-semibold text-white">
                     View application <span className="transition-transform group-hover:translate-x-1">→</span>
                   </span>
                 </div>

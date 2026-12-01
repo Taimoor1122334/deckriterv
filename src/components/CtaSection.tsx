@@ -19,7 +19,7 @@ export default function CtaSection({
   eyebrow = "Built for OEM partners",
   titleA = "Specify the floor.",
   titleB = "We'll build it.",
-  text = `DeckRite RV flooring is supplied to original equipment manufacturers. Online listing is limited to two authorized retailers. Call ${SITE.phone.pretty} to talk with our OEM team.`,
+  text = `DeckRite RV flooring is supplied to original equipment manufacturers. Call ${SITE.phone.pretty} to talk with our OEM team.`,
   action,
   image = A.heroDesktop,
 }: CtaProps) {
@@ -34,7 +34,7 @@ export default function CtaSection({
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-brand/40" />
         <div className="relative mx-auto grid site items-center gap-10 py-28 md:grid-cols-[1.5fr_1fr]">
           <div>
-            <p className="mb-4 text-xs uppercase tracking-[0.35em] text-brand-light">— {eyebrow}</p>
+            <p className="mb-4 text-sm font-semibold tracking-wide text-brand-light">{eyebrow}</p>
             <h2 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-white md:text-7xl xl:text-8xl 2xl:text-9xl">
               <SplitText text={titleA} /><br /><SplitText text={titleB} delay={0.2} className="font-serif italic font-normal text-brand-light" />
             </h2>

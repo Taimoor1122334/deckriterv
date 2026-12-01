@@ -162,7 +162,7 @@ export default function Nav() {
                         <img src={a.banner} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-110" />
                         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
                         <div className="absolute inset-x-0 bottom-0 p-5">
-                          <div className="text-[10px] uppercase tracking-[0.3em] text-brand-light">{a.navLabel}</div>
+                          <div className="text-[10px] uppercase tracking-[0.3em] text-white">{a.navLabel}</div>
                           <div className="mt-1 text-lg font-bold text-white">{a.product}</div>
                           <div className="mt-2 flex items-center gap-1.5 text-xs text-white/60 transition group-hover:text-white">
                             Explore <ArrowRight size={12} weight="bold" className="transition-transform group-hover:translate-x-1" />

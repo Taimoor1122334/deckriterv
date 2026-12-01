@@ -30,8 +30,8 @@ function Hero({ onPick }: { onPick: (i: number) => void }) {
       <div className="relative grid lg:min-h-[100svh] lg:grid-cols-2">
         <div className="site relative z-10 flex flex-col justify-center pb-14 pt-36 md:pt-48 lg:w-full lg:pb-28 lg:pt-56 lg:pr-14">
           <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4, duration: 0.8 }}
-            className="mb-6 flex items-center gap-3 text-xs uppercase tracking-[0.35em] text-white/70">
-            <span className="h-px w-10 bg-brand" /> FAQs
+            className="mb-6 text-sm font-semibold tracking-wide text-brand-light">
+            FAQs
           </motion.p>
           <h1 className="max-w-[12ch] text-5xl font-extrabold leading-none tracking-tight text-white sm:text-7xl lg:text-[5.4rem] xl:text-[6.5rem] 2xl:text-[7.5rem]">
             <SplitText text="Questions?" delay={0.5} /><br />
@@ -118,7 +118,7 @@ function Visual({ faq }: { faq: Faq }) {
           <div className="relative">
             <div className="text-[10px] uppercase tracking-[0.3em] text-white/50">OEM team · toll free</div>
             <a href={SITE.phone.href} className="mt-2 block text-4xl font-extrabold tracking-tight transition hover:text-brand-light xl:text-5xl">{SITE.phone.pretty}</a>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">Flooring for manufacturers. Online listing is limited to two authorized retailers.</p>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">Flooring supplied to RV manufacturers. Call to talk with our OEM team.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Btn href={SITE.phone.href}>Call now</Btn>
               <Btn variant="ghost" {...contactLink("oem")}>OEM inquiry</Btn>

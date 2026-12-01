@@ -44,10 +44,10 @@ function Hero() {
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
 
       <div ref={contentRef} className="relative z-10 mx-auto flex min-h-[inherit] site flex-col justify-center pb-16 pt-36 md:pb-32 md:pt-48 lg:pb-36 lg:pt-56">
-        <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6, duration: 0.8 }}
-          className="mb-6 flex items-center gap-3 text-xs uppercase tracking-[0.35em] text-white/70">
-          <span className="h-px w-10 bg-brand" /> Ramps and toy hauler floors
-        </motion.div>
+        <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6, duration: 0.8 }}
+          className="mb-6 text-sm font-semibold tracking-wide text-brand-light">
+          Ramps and toy hauler floors
+        </motion.p>
         <h1 className="max-w-[18ch] text-5xl font-extrabold leading-none tracking-tight text-white sm:text-7xl lg:text-[5.6rem] xl:text-[6.8rem] 2xl:text-[8rem]">
           <SplitText text="RV Flooring." delay={0.7} /><br />
           <SplitText text="Rugged by Nature." delay={0.9} className="text-white/90" /><br />
@@ -105,7 +105,7 @@ function Spaces() {
       <div className="mx-auto site">
         <div className="mb-7 grid items-end gap-5 md:mb-8 md:grid-cols-2">
           <div>
-            <Reveal><p className="mb-4 text-xs uppercase tracking-[0.35em] text-brand">— Applications</p></Reveal>
+            <Reveal><p className="mb-4 text-sm font-semibold tracking-wide text-brand">Applications</p></Reveal>
             <h2 className="text-4xl font-extrabold leading-none tracking-tight text-ink md:text-6xl xl:text-7xl 2xl:text-8xl">
               <SplitText text="The right flooring" /><br /><SplitText text="for every space." delay={0.2} className="font-serif italic font-normal" />
             </h2>
@@ -114,19 +114,19 @@ function Spaces() {
         </div>
         <div className="flex h-auto flex-col gap-3 md:h-[580px] md:flex-row xl:h-[70vh] 2xl:h-[76vh]">
           {spaces.map((s, i) => (
-            <motion.div key={s.title} onMouseEnter={() => setActive(i)} layout
+            <motion.div key={s.title} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} layout
               initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease, delay: i * 0.12 }}
               className={`group relative h-[420px] overflow-hidden md:h-full xl:h-full transition-[flex] duration-700 ease-out ${active === i ? "md:flex-[2.4]" : "md:flex-1"}`}>
-              <Link to={s.to} className="absolute inset-0 z-10" aria-label={s.title} />
+              <Link to={s.to} onFocus={() => setActive(i)} className="absolute inset-0 z-10" aria-label={s.title} />
               <img src={s.img} alt={s.title} style={{ objectPosition: s.pos }} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-[1.03]" />
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
               <div className="absolute left-6 top-6 font-mono text-sm text-white/70">{s.n} / 03</div>
               <div className="absolute inset-x-0 bottom-0 p-8">
                 <h3 className="text-2xl font-bold text-white md:text-3xl">{s.title}</h3>
-                <div className={`grid transition-all duration-700 ${active === i ? "md:grid-rows-[1fr] md:opacity-100" : "md:grid-rows-[0fr] md:opacity-0"}`}>
+                <div className={`grid transition-all duration-700 ${active === i ? "md:grid-rows-[1fr] md:opacity-100" : "md:grid-rows-[0fr] md:opacity-0"} [@media(hover:none)]:grid-rows-[1fr] [@media(hover:none)]:opacity-100`}>
                   <p className="overflow-hidden pt-3 text-white/70 max-w-md">{s.desc}</p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-2 border-b border-brand-light pb-1 text-sm font-semibold text-brand-light">{s.link} →</span>
+                <span className="mt-5 inline-flex items-center gap-2 border-b border-white/70 pb-1 text-sm font-semibold text-white">{s.link} →</span>
               </div>
             </motion.div>
           ))}
@@ -176,9 +176,9 @@ function Products() {
   const [active, setActive] = useState(0);
   const [zoom, setZoom] = useState({ x: 50, y: 50, on: false });
   const p = products[active];
-  const move = (e: React.MouseEvent<HTMLDivElement>) => {
+  const point = (e: React.PointerEvent<HTMLDivElement>, on: boolean) => {
     const r = e.currentTarget.getBoundingClientRect();
-    setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100, on: true });
+    setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100, on });
   };
   return (
     <section className="relative overflow-hidden bg-ink py-10 text-white md:py-12 lg:flex lg:h-[100svh] lg:flex-col lg:pb-6 lg:pt-[7.25rem]">
@@ -187,7 +187,7 @@ function Products() {
       <div className="relative mx-auto flex min-h-0 w-full flex-1 flex-col site">
         <div className="mb-4 grid shrink-0 items-end gap-4 md:mb-5 md:grid-cols-2">
           <div>
-            <Reveal><p className="mb-3 flex items-center gap-3 text-xs uppercase tracking-[0.35em] text-brand-light"><Swatches size={18} weight="duotone" /> Design & Color Options</p></Reveal>
+            <Reveal><p className="mb-3 flex items-center gap-2 text-sm font-semibold tracking-wide text-brand-light"><Swatches size={18} weight="duotone" /> Design & Color Options</p></Reveal>
             <h2 className="text-4xl font-extrabold leading-none tracking-tight md:text-5xl xl:text-6xl">
               <SplitText text="See the texture." /><br /><SplitText text="Find your finish." delay={0.2} className="font-serif italic font-normal text-brand-light" />
             </h2>
@@ -198,8 +198,15 @@ function Products() {
         <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-8 lg:gap-y-4">
           <div className="min-h-0 lg:col-start-1 lg:row-start-1">
             <div
-              onMouseMove={move}
-              onMouseLeave={() => setZoom((z) => ({ ...z, on: false }))}
+              onPointerMove={(e) => { if (e.pointerType === "mouse") point(e, true); }}
+              onPointerLeave={(e) => { if (e.pointerType === "mouse") setZoom((z) => ({ ...z, on: false })); }}
+              onPointerDown={(e) => {
+                if (e.pointerType === "mouse") return;
+                const r = e.currentTarget.getBoundingClientRect();
+                const x = ((e.clientX - r.left) / r.width) * 100;
+                const y = ((e.clientY - r.top) / r.height) * 100;
+                setZoom((z) => ({ x, y, on: !z.on }));
+              }}
               className="group relative h-[42vh] min-h-[240px] w-full cursor-crosshair overflow-hidden bg-[#1a1c1f] ring-1 ring-white/10 lg:h-full lg:min-h-0"
             >
               <AnimatePresence mode="popLayout">
@@ -209,7 +216,7 @@ function Products() {
                     alt={`${p.name} — ${p.zone} flooring sample`}
                     draggable={false}
                     className="absolute inset-0 h-full w-full select-none object-cover object-center"
-                    style={{ transform: `scale(${zoom.on ? 1.08 : 1})`, transformOrigin: `${zoom.x}% ${zoom.y}%`, transition: "transform 0.45s cubic-bezier(.22,1,.36,1)" }}
+                    style={{ transform: `scale(${zoom.on ? 1.2 : 1})`, transformOrigin: `${zoom.x}% ${zoom.y}%`, transition: "transform 0.45s cubic-bezier(.22,1,.36,1)" }}
                   />
                 </motion.div>
               </AnimatePresence>
@@ -221,7 +228,7 @@ function Products() {
               </div>
               <div className={`pointer-events-none absolute inset-x-0 bottom-5 flex justify-center transition-opacity duration-300 ${zoom.on ? "opacity-0" : "opacity-100"}`}>
                 <span className="flex items-center gap-2 rounded-full bg-black/50 px-4 py-2 text-xs text-white/80 backdrop-blur-md">
-                  <CornersOut size={16} weight="duotone" /> Hover to inspect texture
+                  <CornersOut size={16} weight="duotone" /> Tap or hover to inspect texture
                 </span>
               </div>
             </div>

@@ -62,8 +62,8 @@ export function Btn({ children, variant = "red", to, state, scrollTo, href, exte
 export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
     <Reveal>
-      <p className={`mb-4 flex items-center gap-3 text-xs uppercase tracking-[0.35em] ${light ? "text-brand-light" : "text-brand"}`}>
-        <span className="h-px w-10 bg-brand" /> {children}
+      <p className={`mb-4 text-sm font-semibold tracking-wide ${light ? "text-brand-light" : "text-brand"}`}>
+        {children}
       </p>
     </Reveal>
   );

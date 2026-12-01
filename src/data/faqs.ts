@@ -16,7 +16,7 @@ export const FAQS: Faq[] = [
     id: "availability",
     topic: "Availability",
     q: "Who is DeckRite RV flooring supplied to?",
-    a: "DeckRite RV supplies flooring to original equipment manufacturers. Online listing is limited to two authorized retailers. For specifications or an OEM program, call DeckRite toll free (888) 450-3325.",
+    a: "DeckRite RV supplies flooring to original equipment manufacturers. For specifications or an OEM program, call DeckRite toll free (888) 450-3325.",
     visual: "retailers",
   },
   {

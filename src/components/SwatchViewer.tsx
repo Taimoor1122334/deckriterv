@@ -11,16 +11,23 @@ export default function SwatchViewer({ swatches, thumbsPerRow = 3, wide = false 
   const [active, setActive] = useState(0);
   const [zoom, setZoom] = useState({ x: 50, y: 50, on: false });
   const p = swatches[active];
-  const move = (e: React.MouseEvent<HTMLDivElement>) => {
+  const point = (e: React.PointerEvent<HTMLDivElement>, on: boolean) => {
     const r = e.currentTarget.getBoundingClientRect();
-    setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100, on: true });
+    setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100, on });
   };
   return (
     <div className="grid gap-6 lg:grid-cols-[1.45fr_1fr] lg:gap-10">
       <Reveal>
         <div
-          onMouseMove={move}
-          onMouseLeave={() => setZoom((z) => ({ ...z, on: false }))}
+          onPointerMove={(e) => { if (e.pointerType === "mouse") point(e, true); }}
+          onPointerLeave={(e) => { if (e.pointerType === "mouse") setZoom((z) => ({ ...z, on: false })); }}
+          onPointerDown={(e) => {
+            if (e.pointerType === "mouse") return;
+            const r = e.currentTarget.getBoundingClientRect();
+            const x = ((e.clientX - r.left) / r.width) * 100;
+            const y = ((e.clientY - r.top) / r.height) * 100;
+            setZoom((z) => ({ x, y, on: !z.on }));
+          }}
           className="group relative aspect-[4/3] min-h-[420px] w-full cursor-crosshair overflow-hidden bg-black ring-1 ring-white/10 shadow-[0_50px_100px_-30px_rgba(0,0,0,0.8)] md:min-h-[520px] xl:min-h-[640px] 2xl:min-h-[760px]"
         >
           <AnimatePresence mode="popLayout">
@@ -46,7 +53,7 @@ export default function SwatchViewer({ swatches, thumbsPerRow = 3, wide = false 
           </div>
           <div className={`pointer-events-none absolute inset-x-0 bottom-5 flex justify-center transition-opacity duration-300 ${zoom.on ? "opacity-0" : "opacity-100"}`}>
             <span className="flex items-center gap-2 rounded-full bg-black/50 px-4 py-2 text-xs text-white/80 backdrop-blur-md">
-              <CornersOut size={16} weight="duotone" /> Hover to inspect texture
+              <CornersOut size={16} weight="duotone" /> Tap or hover to inspect texture
             </span>
           </div>
         </div>
