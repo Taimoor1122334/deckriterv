@@ -5,6 +5,7 @@ import {
   ArrowUpRight, Broom, CornersOut, Drop, FilePdf, FileText, Footprints, Headset, MagnifyingGlassPlus,
   Ruler, ShieldCheck, Stack, SunHorizon, Swatches, Tire,
 } from "@phosphor-icons/react";
+import { chartSwatch } from "../assets/chartSwatches";
 import * as A from "../assets/images";
 import { Btn, Reveal, SplitText } from "../components/anim";
 import CtaSection from "../components/CtaSection";
@@ -137,7 +138,7 @@ function Spaces() {
 
 const products = [
   {
-    name: "Tan Jute", code: "ULTRA WOVEN", zone: "DeckRite ULTRA Woven PVC", img: A.swTanJuteHd, thumb: A.swTanJuteThumb, tint: "#a8957c",
+    name: "Tan Jute", code: "ULTRA WOVEN", zone: "DeckRite ULTRA Woven PVC", img: chartSwatch.juteTan, thumb: chartSwatch.juteTan, tint: "#a8957c",
     desc: "DeckRite ULTRA woven PVC pairs luxurious patterns with feet-friendly comfort for RV interiors. Choose 5 mm foam backing or ULTRA-FB with 80 g non-woven polyester backing.",
     specs: [
       { icon: Stack, label: "Construction", value: "Woven PVC" },
@@ -147,7 +148,7 @@ const products = [
     to: "/application/interiors",
   },
   {
-    name: "Gray Plank", code: "DECKRITE PLANK", zone: "DeckRite Plank", img: A.swGrayPlankHd, thumb: A.swGrayPlankThumb, tint: "#8a8578",
+    name: "Gray Plank", code: "DECKRITE PLANK", zone: "DeckRite Plank", img: chartSwatch.grayPlank, thumb: chartSwatch.grayPlank, tint: "#8a8578",
     desc: "A realistic wood-look surface for toy hauler ramps, with slip resistance and durability. Available in Gray or Brown, its 80 mil virgin PVC is laminated to an 80 g non-woven polyester backing.",
     specs: [
       { icon: Ruler, label: "Thickness", value: "80 mil" },
@@ -158,7 +159,7 @@ const products = [
     specSheet: "plank" as const,
   },
   {
-    name: "Raised Black Coin", code: "SHIELD RV", zone: "Shield RV · Raised Coin", img: A.swRaisedBlackCoinHd, thumb: A.swRaisedBlackCoinThumb, tint: "#26272a",
+    name: "Raised Black Coin", code: "SHIELD RV", zone: "Shield RV · Raised Coin", img: chartSwatch.blackRaisedCoin, thumb: chartSwatch.blackRaisedCoin, tint: "#26272a",
     desc: "Shield RV is engineered for toy hauler garages, enclosed and cargo trailers, and small or micro campers. Choose Diamond, Speckled Diamond or Raised Coin embossing. Virgin PVC with polymeric plasticizers provides long-term flexibility; non-woven polyester backing adds dimensional stability.",
     specs: [
       { icon: Ruler, label: "Diamond / coin", value: "3 mm / 2.15 mm" },
@@ -199,23 +200,19 @@ function Products() {
             <div
               onMouseMove={move}
               onMouseLeave={() => setZoom((z) => ({ ...z, on: false }))}
-              className="group relative h-[42vh] min-h-[240px] w-full cursor-crosshair overflow-hidden bg-black ring-1 ring-white/10 shadow-[0_50px_100px_-30px_rgba(0,0,0,0.8)] lg:h-full lg:min-h-0"
+              className="group relative h-[42vh] min-h-[240px] w-full cursor-crosshair overflow-hidden bg-[#1a1c1f] ring-1 ring-white/10 lg:h-full lg:min-h-0"
             >
               <AnimatePresence mode="popLayout">
-                <motion.div key={p.code} initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.7, ease }} className="absolute inset-0">
+                <motion.div key={p.code} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease }} className="absolute inset-0">
                   <img
                     src={p.img}
                     alt={`${p.name} — ${p.zone} flooring sample`}
                     draggable={false}
-                    className="absolute inset-0 h-full w-full select-none object-cover"
-                    style={{ transform: `scale(${zoom.on ? 1.45 : 1})`, transformOrigin: `${zoom.x}% ${zoom.y}%`, transition: "transform 0.45s cubic-bezier(.22,1,.36,1)" }}
+                    className="absolute inset-0 h-full w-full select-none object-cover object-center"
+                    style={{ transform: `scale(${zoom.on ? 1.08 : 1})`, transformOrigin: `${zoom.x}% ${zoom.y}%`, transition: "transform 0.45s cubic-bezier(.22,1,.36,1)" }}
                   />
                 </motion.div>
               </AnimatePresence>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-black/50" />
-              {["left-4 top-4 border-l border-t", "right-4 top-4 border-r border-t", "left-4 bottom-4 border-l border-b", "right-4 bottom-4 border-r border-b"].map((c) => (
-                <span key={c} className={`pointer-events-none absolute h-6 w-6 border-white/50 ${c}`} />
-              ))}
               <div className="pointer-events-none absolute left-5 top-5 flex items-center gap-2 bg-black/40 px-3 py-2 text-[10px] uppercase tracking-[0.25em] backdrop-blur-md">
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-light" /> {p.code}
               </div>
@@ -275,8 +272,8 @@ function Products() {
             {products.map((t, i) => (
               <Reveal key={t.code} delay={i * 0.08}>
                 <button onClick={() => setActive(i)} className={`group relative block w-full text-left transition ${active === i ? "" : "opacity-60 hover:opacity-100"}`}>
-                  <div className="relative h-20 overflow-hidden ring-1 ring-white/10 sm:h-24">
-                    <img src={t.thumb} alt={`${t.name} swatch`} className="absolute inset-0 h-full w-full object-cover" />
+                  <div className="relative h-28 overflow-hidden bg-[#1a1c1f] ring-1 ring-white/10 sm:h-32">
+                    <img src={t.thumb} alt={`${t.name} swatch`} className="absolute inset-0 h-full w-full object-cover object-center" />
                     {active === i && <motion.span layoutId="thumbRing" className="absolute inset-0 ring-2 ring-inset ring-brand-light" transition={{ type: "spring", stiffness: 300, damping: 30 }} />}
                   </div>
                   <div className="mt-2 flex items-center justify-between gap-2">
