@@ -181,21 +181,19 @@ function Products() {
     setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100, on });
   };
   return (
-    <section className="relative overflow-hidden bg-ink py-10 text-white md:py-12 lg:flex lg:h-[100svh] lg:flex-col lg:pb-6 lg:pt-[7.25rem]">
+    <section className="relative overflow-x-hidden bg-ink py-10 text-white md:py-12 lg:flex lg:min-h-[100svh] lg:flex-col lg:pb-8 lg:pt-[7.25rem]">
       <div className="pointer-events-none absolute inset-0 opacity-60" style={{ background: `radial-gradient(60% 50% at 75% 40%, ${p.tint}33, transparent 70%)`, transition: "background 0.8s" }} />
       <div className="grain absolute inset-0" />
       <div className="relative mx-auto flex min-h-0 w-full flex-1 flex-col site">
-        <div className="mb-4 grid shrink-0 items-end gap-4 md:mb-5 md:grid-cols-2">
-          <div>
-            <Reveal><p className="mb-3 flex items-center gap-2 text-sm font-semibold tracking-wide text-brand-light"><Swatches size={18} weight="duotone" /> Design & Color Options</p></Reveal>
-            <h2 className="text-4xl font-extrabold leading-none tracking-tight md:text-5xl xl:text-6xl">
-              <SplitText text="See the texture." /><br /><SplitText text="Find your finish." delay={0.2} className="font-serif italic font-normal text-brand-light" />
-            </h2>
-          </div>
-          <Reveal delay={0.2}><p className="max-w-md text-white/60 md:ml-auto md:text-sm xl:text-base">Explore ULTRA woven PVC, DeckRite Plank and Shield RV surfaces, each designed for a different part of your RV.</p></Reveal>
+        <div className="mb-5 shrink-0">
+          <Reveal><p className="mb-3 flex items-center gap-2 text-sm font-semibold tracking-wide text-brand-light"><Swatches size={18} weight="duotone" /> Design & Color Options</p></Reveal>
+          <h2 className="text-4xl font-extrabold leading-none tracking-tight md:text-5xl xl:text-6xl">
+            <SplitText text="See the texture." /><br /><SplitText text="Find your finish." delay={0.2} className="font-serif italic font-normal text-brand-light" />
+          </h2>
+          <Reveal delay={0.2}><p className="mt-4 max-w-xl text-sm text-white/60 xl:text-base">Explore ULTRA woven PVC, DeckRite Plank and Shield RV surfaces, each designed for a different part of your RV.</p></Reveal>
         </div>
 
-        <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-8 lg:gap-y-4">
+        <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1.75fr)_minmax(17rem,0.85fr)] lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-8 lg:gap-y-4">
           <div className="min-h-0 lg:col-start-1 lg:row-start-1">
             <div
               onPointerMove={(e) => { if (e.pointerType === "mouse") point(e, true); }}
@@ -207,7 +205,7 @@ function Products() {
                 const y = ((e.clientY - r.top) / r.height) * 100;
                 setZoom((z) => ({ x, y, on: !z.on }));
               }}
-              className="group relative h-[42vh] min-h-[240px] w-full cursor-crosshair overflow-hidden bg-[#1a1c1f] ring-1 ring-white/10 lg:h-full lg:min-h-0"
+              className="group relative h-[52vh] min-h-[300px] w-full cursor-crosshair overflow-hidden bg-[#1a1c1f] ring-1 ring-white/10 lg:h-full lg:min-h-[480px]"
             >
               <AnimatePresence mode="popLayout">
                 <motion.div key={p.code} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease }} className="absolute inset-0">
@@ -234,17 +232,17 @@ function Products() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-center lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div className="order-2 flex flex-col justify-start lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <AnimatePresence mode="wait">
               <motion.div key={p.code} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5, ease }}>
                 <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-white/50">
                   <Stack size={16} weight="duotone" className="text-brand-light" /> {p.zone}
                 </div>
                 <h3 className="mt-2 text-3xl font-bold md:text-4xl">{p.name}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/60 md:text-base">{p.desc}</p>
-                <div className="mt-5 grid grid-cols-3 gap-px overflow-hidden bg-white/10">
+                <p className="mt-3 text-sm leading-relaxed text-white/60">{p.desc}</p>
+                <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden bg-white/10">
                   {p.specs.map((s, i) => (
-                    <motion.div key={s.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.08 }} className="bg-ink p-3 md:p-4">
+                    <motion.div key={s.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.08 }} className="bg-ink p-3">
                       <s.icon size={22} weight="duotone" className="text-brand-light" />
                       <div className="mt-2 text-xs font-semibold md:text-sm">{s.value}</div>
                       <div className="mt-1 text-[11px] uppercase tracking-wider text-white/40">{s.label}</div>
@@ -253,29 +251,29 @@ function Products() {
                 </div>
               </motion.div>
             </AnimatePresence>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <Link to={p.to} className="group relative inline-flex items-center gap-3 overflow-hidden bg-brand px-7 py-4 text-sm font-semibold uppercase tracking-wide text-white">
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <Link to={p.to} className="group relative inline-flex items-center gap-3 overflow-hidden bg-brand px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white">
                 <span className="absolute inset-0 -translate-x-full bg-white/15 transition-transform duration-500 group-hover:translate-x-0" />
                 <span className="relative">View Color Options</span>
                 <span className="relative transition-transform duration-300 group-hover:translate-x-1">→</span>
               </Link>
-              <Link {...contactLink("oem")} className="group inline-flex items-center gap-2 px-2 py-4 text-sm font-semibold uppercase tracking-wide text-white/80 hover:text-white">
+              <Link {...contactLink("oem")} className="group inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold uppercase tracking-wide text-white/80 hover:text-white">
                 OEM inquiry <ArrowUpRight size={18} weight="bold" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
               {"specSheet" in p && p.specSheet && (
-                <SpecSheetLink id={p.specSheet} className="inline-flex items-center gap-2 px-2 py-4 text-sm font-semibold uppercase tracking-wide text-white/80 hover:text-white">
+                <SpecSheetLink id={p.specSheet} className="inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold uppercase tracking-wide text-white/80 hover:text-white">
                   <FilePdf size={18} weight="duotone" /> Spec sheet
                 </SpecSheetLink>
               )}
               {"careSheet" in p && p.careSheet && (
-                <CareSheetLink className="inline-flex items-center gap-2 px-2 py-4 text-sm font-semibold uppercase tracking-wide text-white/80 hover:text-white">
+                <CareSheetLink className="inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold uppercase tracking-wide text-white/80 hover:text-white">
                   <Broom size={18} weight="duotone" /> Care sheet
                 </CareSheetLink>
               )}
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 lg:col-start-1 lg:row-start-2 lg:gap-4">
+          <div className="order-1 grid grid-cols-3 gap-3 lg:order-none lg:col-start-1 lg:row-start-2 lg:gap-4">
             {products.map((t, i) => (
               <Reveal key={t.code} delay={i * 0.08}>
                 <button onClick={() => setActive(i)} className={`group relative block w-full text-left transition ${active === i ? "" : "opacity-60 hover:opacity-100"}`}>

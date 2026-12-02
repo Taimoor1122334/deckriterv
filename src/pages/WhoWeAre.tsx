@@ -149,15 +149,15 @@ function Markets() {
             const inner = (
               <>
                 <img src={m.img} alt={`${m.brand} — ${m.name}`} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/25 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink from-20% via-ink/85 via-60% to-ink/10" />
                 <div className="absolute left-6 top-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-white ring-1 ring-white/25 backdrop-blur-md">
                   <m.icon size={24} weight="duotone" />
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-7">
-                  <div className="font-mono text-xs text-white/60">0{i + 1}</div>
+                  <div className="font-mono text-xs text-white/70">0{i + 1}</div>
                   <h3 className="mt-1 text-3xl font-extrabold text-white">{m.brand}</h3>
                   <p className="mt-1 text-xs uppercase tracking-[0.25em] text-white/80">{m.name}</p>
-                  <p className="mt-4 max-h-0 overflow-hidden text-sm leading-relaxed text-white/70 transition-all duration-700 group-hover:max-h-40 [@media(hover:none)]:max-h-40 [@media(hover:none)]:[text-shadow:0_1px_10px_rgba(0,0,0,0.7)]">{m.desc}</p>
+                  <p className="mt-4 max-h-40 overflow-hidden text-sm leading-relaxed text-white/90 lg:max-h-0 lg:transition-all lg:duration-700 lg:group-hover:max-h-40">{m.desc}</p>
                   <span className="mt-4 inline-flex items-center gap-2 border-b border-white/70 pb-1 text-sm font-semibold text-white">
                     Visit {m.brand} <span className="transition-transform group-hover:translate-x-1">→</span>
                   </span>
