@@ -2,7 +2,9 @@ import {
   Drop, Ruler, Stack, Tire, Footprints, ShieldCheck, Scales, Wrench, SunHorizon, Boat,
   type Icon as PhosphorIcon,
 } from "@phosphor-icons/react";
+import { chartSwatch } from "../assets/chartSwatches";
 import * as A from "../assets/images";
+import { photos } from "../assets/photos";
 
 export type AppSpec = { icon: PhosphorIcon; value: string; label: string };
 export type AppFeature = { icon: PhosphorIcon; title: string; desc: string };
@@ -40,10 +42,10 @@ export const APPLICATIONS: Application[] = [
     eyebrow: "Sport / Utility Trailers",
     title: ["Shield RV.", "Built for the", "tough stuff."],
     tagline: "3 mm Diamond Plate or 2.15 mm Raised Coin — engineered to resist the rigors of tougher environments and applications.",
-    hero: A.pageSportHero,
-    banner: A.bannerSport,
+    hero: photos.shieldInterior,
+    banner: photos.toyHauler,
     bannerCaption: "Diamond plating inside a toy hauler",
-    lifestyle: A.lifeSport,
+    lifestyle: photos.shieldInterior,
     lifestyleTitle: "Garage floors, enclosed & cargo trailers, small and micro campers.",
     lifestyleText: "Shield RV is manufactured with virgin PVC and high-tech polymeric plasticizers for long-term flexibility and performance. The PVC film is extruded onto a non-woven polyester backing that provides dimensional stability and a superior adhering substrate to wood or aluminum. Standard rolls run 102\" wide (8.5') × 100' long — shorter rolls are available on request.",
     intro: [
@@ -66,13 +68,10 @@ export const APPLICATIONS: Application[] = [
       { icon: ShieldCheck, title: "Wood or aluminum substrate", desc: "The non-woven polyester backing adheres cleanly to wood or aluminum subfloors." },
     ],
     colors: [
-      { name: "Black Diamond", group: "Diamond", thumb: A.swBlackDiamondThumb, img: A.swBlackDiamondHd, tint: "#26272a" },
-      { name: "Gray Diamond", group: "Diamond", thumb: A.swGrayDiamondThumb, img: A.swGrayDiamondHd, tint: "#8d8f93" },
-      { name: "Dark Gray Speckled", group: "Speckled Diamond", thumb: A.swDarkGraySpeckledDiamondThumb, img: A.swDarkGraySpeckledDiamondHd, tint: "#4a4d52" },
-      { name: "Light Gray Speckled", group: "Speckled Diamond", thumb: A.swLightGraySpeckledDiamondThumb, img: A.swLightGraySpeckledDiamondHd, tint: "#b9bbbe" },
-      { name: "Tan Speckled", group: "Speckled Diamond", thumb: A.swTanSpeckledDiamondThumb, img: A.swTanSpeckledDiamondHd, tint: "#a8957c" },
-      { name: "Raised Black Coin", group: "Raised Coin", thumb: A.swRaisedBlackCoinThumb, img: A.swRaisedBlackCoinHd, tint: "#1d1e21" },
-      { name: "Raised Gray Coin", group: "Raised Coin", thumb: A.swRaisedGrayCoinThumb, img: A.swRaisedGrayCoinHd, tint: "#77797d" },
+      { name: "Black Diamond", group: "Diamond", thumb: chartSwatch.blackDiamond, img: chartSwatch.blackDiamond, tint: "#26272a" },
+      { name: "Gray Diamond", group: "Diamond", thumb: chartSwatch.grayDiamond, img: chartSwatch.grayDiamond, tint: "#8d8f93" },
+      { name: "Raised Black Coin", group: "Raised Coin", thumb: chartSwatch.blackRaisedCoin, img: chartSwatch.blackRaisedCoin, tint: "#1d1e21" },
+      { name: "Raised Gray Coin", group: "Raised Coin", thumb: chartSwatch.grayRaisedCoin, img: chartSwatch.grayRaisedCoin, tint: "#77797d" },
     ],
     install: {
       title: "Simple, straight-forward installation",
@@ -88,10 +87,10 @@ export const APPLICATIONS: Application[] = [
     eyebrow: "Ramps",
     title: ["DeckRite Plank.", "The ramp that", "feels like home."],
     tagline: "A realistic wood look with the slip resistance and durability you expect — made for toy hauler ramps.",
-    hero: A.pageRampHero,
-    banner: A.bannerRamp,
+    hero: photos.plankRamp,
+    banner: photos.plankRamp,
     bannerCaption: "A toy hauler ramp, folded down",
-    lifestyle: A.lifeRamp,
+    lifestyle: photos.plankRamp,
     lifestyleTitle: "From the garage floor onto the ramp — one continuous design.",
     lifestyleText: "Plank delivers a realistic wood look for toy hauler ramps and at the same time provides the slip resistance and durability you would expect from a more industrial-looking product. It reflects a more relaxing setting and truly makes you feel right at home.",
     intro: [
@@ -113,8 +112,8 @@ export const APPLICATIONS: Application[] = [
       { icon: Ruler, title: "102\" wide, no seams", desc: "Manufactured 102\" wide — wide enough to eliminate the need for seaming in any RV application." },
     ],
     colors: [
-      { name: "Brown Plank", group: "DeckRite Plank", thumb: A.swBrownPlankThumb, img: A.swBrownPlankHd, tint: "#7a5c42" },
-      { name: "Gray Plank", group: "DeckRite Plank", thumb: A.swGrayPlankThumb, img: A.swGrayPlankHd, tint: "#8a8578" },
+      { name: "Brown Plank", group: "DeckRite Plank", thumb: chartSwatch.brownPlank, img: chartSwatch.brownPlank, tint: "#7a5c42" },
+      { name: "Gray Plank", group: "DeckRite Plank", thumb: chartSwatch.grayPlank, img: chartSwatch.grayPlank, tint: "#8a8578" },
     ],
     install: {
       title: "One material, inside and out",
@@ -130,10 +129,10 @@ export const APPLICATIONS: Application[] = [
     eyebrow: "RV Interiors",
     title: ["ULTRA Woven PVC.", "Luxury under", "every step."],
     tagline: "Luxurious woven patterns, feet-friendly comfort and a touch of elegance for your RV investment.",
-    hero: A.pageInteriorsHero,
-    banner: A.bannerInteriors,
+    hero: photos.interiorLiving,
+    banner: photos.interiorLiving,
     bannerCaption: "Woven PVC through the living space",
-    lifestyle: A.lifeInteriors,
+    lifestyle: photos.interiorLiving,
     lifestyleTitle: "A living area that feels few can compare with.",
     lifestyleText: "Woven PVC flooring is changing the way consumers think of flooring in the RV and marine industries. ULTRA represents the pinnacle of innovative design and feet-friendly comfort. ULTRA-FB is engineered for applications where an attractive woven flooring is required at a comfortable price.",
     intro: [
@@ -154,14 +153,14 @@ export const APPLICATIONS: Application[] = [
       { icon: Wrench, title: "RV & marine proven", desc: "The same woven PVC technology trusted in RVs and boats — pontoons, fishing and sport boats." },
     ],
     colors: [
-      { name: "Gray Jute", group: "ULTRA Woven", thumb: A.swGrayJuteThumb, img: A.swGrayJuteHd, tint: "#8d8f93" },
-      { name: "Tan Jute", group: "ULTRA Woven", thumb: A.swTanJuteThumb, img: A.swTanJuteHd, tint: "#a8957c" },
-      { name: "Hempshire", group: "ULTRA Woven", thumb: A.swHempshireThumb, img: A.swHempshireHd, tint: "#9b8a70" },
-      { name: "Tan Teak", group: "ULTRA Woven", thumb: A.swTanTeakThumb, img: A.swTanTeakHd, tint: "#8a6a4a" },
-      { name: "Gray Teak", group: "ULTRA Woven", thumb: A.swGrayTeakThumb, img: A.swGrayTeakHd, tint: "#7d7a74" },
-      { name: "Colonial", group: "ULTRA Woven", thumb: A.swColonialThumb, img: A.swColonialHd, tint: "#b0a08a" },
-      { name: "Pillar Gray", group: "ULTRA Woven", thumb: A.swPillarGreyThumb, img: A.swPillarGreyHd, tint: "#96989c" },
-      { name: "Pillar Tan", group: "ULTRA Woven", thumb: A.swPillarTanThumb, img: A.swPillarTanHd, tint: "#b09a7e" },
+      { name: "Gray Jute", group: "ULTRA Woven", thumb: chartSwatch.juteGray, img: chartSwatch.juteGray, tint: "#8d8f93" },
+      { name: "Tan Jute", group: "ULTRA Woven", thumb: chartSwatch.juteTan, img: chartSwatch.juteTan, tint: "#a8957c" },
+      { name: "Hempshire", group: "ULTRA Woven", thumb: A.swHempshireThumb, img: A.swHempshireThumb, tint: "#9b8a70" },
+      { name: "Tan Teak", group: "ULTRA Woven", thumb: chartSwatch.teakTan, img: chartSwatch.teakTan, tint: "#8a6a4a" },
+      { name: "Gray Teak", group: "ULTRA Woven", thumb: chartSwatch.teakGray, img: chartSwatch.teakGray, tint: "#7d7a74" },
+      { name: "Colonial", group: "ULTRA Woven", thumb: chartSwatch.colonial, img: chartSwatch.colonial, tint: "#b0a08a" },
+      { name: "Pillar Gray", group: "ULTRA Woven", thumb: chartSwatch.pillarGray, img: chartSwatch.pillarGray, tint: "#96989c" },
+      { name: "Pillar Tan", group: "ULTRA Woven", thumb: chartSwatch.pillarTan, img: chartSwatch.pillarTan, tint: "#b09a7e" },
     ],
     install: {
       title: "Easy to live with, easier to clean",

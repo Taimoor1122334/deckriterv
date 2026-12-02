@@ -2,11 +2,11 @@ import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion"
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowUpRight, Broom, CornersOut, Drop, FilePdf, FileText, Footprints, Headset, MagnifyingGlassPlus,
+  ArrowUpRight, Broom, Drop, FilePdf, FileText, Footprints, Headset,
   Ruler, ShieldCheck, Stack, SunHorizon, Swatches, Tire,
 } from "@phosphor-icons/react";
 import { chartSwatch } from "../assets/chartSwatches";
-import * as A from "../assets/images";
+import { photos } from "../assets/photos";
 import { Btn, Reveal, SplitText } from "../components/anim";
 import CtaSection from "../components/CtaSection";
 import CareSheetLink from "../components/CareSheetLink";
@@ -16,11 +16,10 @@ import { contactLink } from "../data/site";
 import { useDocumentTitle } from "../lib/utils";
 
 const IMG = {
-  hero: A.heroDesktop,
-  heroSm: A.heroMobile,
-  interior: A.appInterior,
-  garage: A.appGarage,
-  deck: A.appDeck,
+  hero: photos.shieldInterior,
+  interior: photos.interiorLiving,
+  garage: photos.shieldInterior,
+  ramp: photos.plankRamp,
 };
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -35,20 +34,19 @@ function Hero() {
   return (
     <section ref={ref} className="relative min-h-[max(100svh,680px)] overflow-hidden bg-ink">
       <motion.div style={{ scale }} className="absolute inset-0">
-        <motion.picture initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} transition={{ duration: 1.6, ease }} className="block h-full w-full">
-          <source media="(max-width: 767px)" srcSet={IMG.heroSm} />
-          <img src={IMG.hero} alt="Modern travel trailers parked across a mountain campground" style={{ objectPosition: "center 58%" }} className="h-full w-full object-cover" />
-        </motion.picture>
+        <motion.div initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} transition={{ duration: 1.6, ease }} className="block h-full w-full">
+          <img src={IMG.hero} alt="Shield RV diamond-plate flooring inside a modern trailer" className="h-full w-full origin-bottom scale-[1.42] object-cover object-bottom" />
+        </motion.div>
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink from-0% via-ink/80 via-[28%] to-transparent to-[62%]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
 
       <div ref={contentRef} className="relative z-10 mx-auto flex min-h-[inherit] site flex-col justify-center pb-16 pt-36 md:pb-32 md:pt-48 lg:pb-36 lg:pt-56">
         <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6, duration: 0.8 }}
           className="mb-6 text-sm font-semibold tracking-wide text-brand-light">
           Ramps and toy hauler floors
         </motion.p>
-        <h1 className="max-w-[18ch] text-5xl font-extrabold leading-none tracking-tight text-white sm:text-7xl lg:text-[5.6rem] xl:text-[6.8rem] 2xl:text-[8rem]">
+        <h1 className="max-w-[18ch] text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
           <SplitText text="RV Flooring." delay={0.7} /><br />
           <SplitText text="Rugged by Nature." delay={0.9} className="text-white/90" /><br />
           <SplitText text="Refined by Design." delay={1.1} className="italic font-serif font-normal text-brand-light" />
@@ -77,25 +75,10 @@ function Hero() {
   );
 }
 
-function Marquee() {
-  const items = ["ULTRA Woven PVC", "DeckRite Plank", "Shield RV", "Diamond Plate", "Raised Coin", "Ramps", "Toy Hauler Garages"];
-  return (
-    <div className="overflow-hidden border-y border-ink/10 bg-paper py-6">
-      <div className="marquee flex w-max gap-12 whitespace-nowrap">
-        {[...items, ...items, ...items].map((t, i) => (
-          <span key={i} className="flex items-center gap-12 text-2xl font-bold uppercase tracking-tight text-ink/80 md:text-4xl xl:text-6xl">
-            {t}<span className="text-brand">✦</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 const spaces = [
   { n: "01", title: "RV Interiors", link: "Explore ULTRA Woven PVC", to: "/application/interiors", img: IMG.interior, pos: "center center", desc: "ULTRA woven PVC brings luxurious patterns, feet-friendly comfort and a touch of elegance to RV living spaces." },
   { n: "02", title: "Toy Hauler Garages", link: "Explore Shield RV", to: "/application/sport-utility", img: IMG.garage, pos: "center 48%", desc: "Shield RV is engineered for tougher environments, including toy hauler garages, enclosed and cargo trailers, and small and micro campers." },
-  { n: "03", title: "Ramps", link: "Explore DeckRite Plank", to: "/application/ramp-deck", img: IMG.deck, pos: "center 58%", desc: "DeckRite Plank pairs a realistic wood look with slip resistance and durability for toy hauler ramps." },
+  { n: "03", title: "Ramps", link: "Explore DeckRite Plank", to: "/application/ramp-deck", img: IMG.ramp, pos: "78% 62%", desc: "DeckRite Plank pairs a realistic wood look with slip resistance and durability for toy hauler ramps." },
 ];
 
 function Spaces() {
@@ -106,7 +89,7 @@ function Spaces() {
         <div className="mb-7 grid items-end gap-5 md:mb-8 md:grid-cols-2">
           <div>
             <Reveal><p className="mb-4 text-sm font-semibold tracking-wide text-brand">Applications</p></Reveal>
-            <h2 className="text-4xl font-extrabold leading-none tracking-tight text-ink md:text-6xl xl:text-7xl 2xl:text-8xl">
+            <h2 className="text-3xl font-extrabold leading-none tracking-tight text-ink md:text-4xl lg:text-5xl">
               <SplitText text="The right flooring" /><br /><SplitText text="for every space." delay={0.2} className="font-serif italic font-normal" />
             </h2>
           </div>
@@ -160,7 +143,7 @@ const products = [
   },
   {
     name: "Raised Black Coin", code: "SHIELD RV", zone: "Shield RV · Raised Coin", img: chartSwatch.blackRaisedCoin, thumb: chartSwatch.blackRaisedCoin, tint: "#26272a",
-    desc: "Shield RV is engineered for toy hauler garages, enclosed and cargo trailers, and small or micro campers. Choose Diamond, Speckled Diamond or Raised Coin embossing. Virgin PVC with polymeric plasticizers provides long-term flexibility; non-woven polyester backing adds dimensional stability.",
+    desc: "Shield RV is engineered for toy hauler garages, enclosed and cargo trailers, and small or micro campers. Choose Diamond or Raised Coin embossing. Virgin PVC with polymeric plasticizers provides long-term flexibility; non-woven polyester backing adds dimensional stability.",
     specs: [
       { icon: Ruler, label: "Diamond / coin", value: "3 mm / 2.15 mm" },
       { icon: Tire, label: "Applications", value: "Garages & trailers" },
@@ -174,12 +157,7 @@ const products = [
 
 function Products() {
   const [active, setActive] = useState(0);
-  const [zoom, setZoom] = useState({ x: 50, y: 50, on: false });
   const p = products[active];
-  const point = (e: React.PointerEvent<HTMLDivElement>, on: boolean) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100, on });
-  };
   return (
     <section className="relative overflow-x-hidden bg-ink py-10 text-white md:py-12 lg:flex lg:min-h-[100svh] lg:flex-col lg:pb-8 lg:pt-[7.25rem]">
       <div className="pointer-events-none absolute inset-0 opacity-60" style={{ background: `radial-gradient(60% 50% at 75% 40%, ${p.tint}33, transparent 70%)`, transition: "background 0.8s" }} />
@@ -187,7 +165,7 @@ function Products() {
       <div className="relative mx-auto flex min-h-0 w-full flex-1 flex-col site">
         <div className="mb-5 shrink-0">
           <Reveal><p className="mb-3 flex items-center gap-2 text-sm font-semibold tracking-wide text-brand-light"><Swatches size={18} weight="duotone" /> Design & Color Options</p></Reveal>
-          <h2 className="text-4xl font-extrabold leading-none tracking-tight md:text-5xl xl:text-6xl">
+          <h2 className="text-3xl font-extrabold leading-none tracking-tight md:text-4xl lg:text-5xl">
             <SplitText text="See the texture." /><br /><SplitText text="Find your finish." delay={0.2} className="font-serif italic font-normal text-brand-light" />
           </h2>
           <Reveal delay={0.2}><p className="mt-4 max-w-xl text-sm text-white/60 xl:text-base">Explore ULTRA woven PVC, DeckRite Plank and Shield RV surfaces, each designed for a different part of your RV.</p></Reveal>
@@ -195,39 +173,19 @@ function Products() {
 
         <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1.75fr)_minmax(17rem,0.85fr)] lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-8 lg:gap-y-4">
           <div className="min-h-0 lg:col-start-1 lg:row-start-1">
-            <div
-              onPointerMove={(e) => { if (e.pointerType === "mouse") point(e, true); }}
-              onPointerLeave={(e) => { if (e.pointerType === "mouse") setZoom((z) => ({ ...z, on: false })); }}
-              onPointerDown={(e) => {
-                if (e.pointerType === "mouse") return;
-                const r = e.currentTarget.getBoundingClientRect();
-                const x = ((e.clientX - r.left) / r.width) * 100;
-                const y = ((e.clientY - r.top) / r.height) * 100;
-                setZoom((z) => ({ x, y, on: !z.on }));
-              }}
-              className="group relative h-[52vh] min-h-[300px] w-full cursor-crosshair overflow-hidden bg-[#1a1c1f] ring-1 ring-white/10 lg:h-full lg:min-h-[480px]"
-            >
+            <div className="group relative flex h-[52vh] min-h-[300px] w-full items-center justify-center overflow-hidden bg-[#1a1c1f] ring-1 ring-white/10 lg:h-full lg:min-h-[420px]">
               <AnimatePresence mode="popLayout">
-                <motion.div key={p.code} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease }} className="absolute inset-0">
+                <motion.div key={p.code} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease }} className="absolute inset-0 flex items-center justify-center p-6">
                   <img
                     src={p.img}
                     alt={`${p.name} — ${p.zone} flooring sample`}
                     draggable={false}
-                    className="absolute inset-0 h-full w-full select-none object-cover object-center"
-                    style={{ transform: `scale(${zoom.on ? 1.2 : 1})`, transformOrigin: `${zoom.x}% ${zoom.y}%`, transition: "transform 0.45s cubic-bezier(.22,1,.36,1)" }}
+                    className="max-h-full max-w-full select-none object-contain"
                   />
                 </motion.div>
               </AnimatePresence>
               <div className="pointer-events-none absolute left-5 top-5 flex items-center gap-2 bg-black/40 px-3 py-2 text-[10px] uppercase tracking-[0.25em] backdrop-blur-md">
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-light" /> {p.code}
-              </div>
-              <div className={`pointer-events-none absolute right-5 top-5 flex items-center gap-2 bg-black/40 px-3 py-2 text-[10px] uppercase tracking-[0.25em] backdrop-blur-md transition-opacity duration-300 ${zoom.on ? "opacity-100" : "opacity-0"}`}>
-                <MagnifyingGlassPlus size={14} weight="duotone" /> Closer detail
-              </div>
-              <div className={`pointer-events-none absolute inset-x-0 bottom-5 flex justify-center transition-opacity duration-300 ${zoom.on ? "opacity-0" : "opacity-100"}`}>
-                <span className="flex items-center gap-2 rounded-full bg-black/50 px-4 py-2 text-xs text-white/80 backdrop-blur-md">
-                  <CornersOut size={16} weight="duotone" /> Tap or hover to inspect texture
-                </span>
               </div>
             </div>
           </div>
@@ -277,8 +235,8 @@ function Products() {
             {products.map((t, i) => (
               <Reveal key={t.code} delay={i * 0.08}>
                 <button onClick={() => setActive(i)} className={`group relative block w-full text-left transition ${active === i ? "" : "opacity-60 hover:opacity-100"}`}>
-                  <div className="relative h-28 overflow-hidden bg-[#1a1c1f] ring-1 ring-white/10 sm:h-32">
-                    <img src={t.thumb} alt={`${t.name} swatch`} className="absolute inset-0 h-full w-full object-cover object-center" />
+                  <div className="relative flex h-28 items-center justify-center overflow-hidden bg-[#1a1c1f] ring-1 ring-white/10 sm:h-32">
+                    <img src={t.thumb} alt={`${t.name} swatch`} className="max-h-full max-w-full object-contain" />
                     {active === i && <motion.span layoutId="thumbRing" className="absolute inset-0 ring-2 ring-inset ring-brand-light" transition={{ type: "spring", stiffness: 300, damping: 30 }} />}
                   </div>
                   <div className="mt-2 flex items-center justify-between gap-2">
@@ -316,7 +274,7 @@ function Lineup() {
     <section className="bg-paper py-28">
       <div className="mx-auto site">
         <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 className="text-4xl font-extrabold leading-none tracking-tight text-ink md:text-6xl xl:text-7xl 2xl:text-8xl">
+          <h2 className="text-3xl font-extrabold leading-none tracking-tight text-ink md:text-4xl lg:text-5xl">
             <SplitText text="Rugged. Functional." /><br /><SplitText text="Made for RVs." delay={0.2} className="font-serif italic font-normal" />
           </h2>
           <Reveal><p className="max-w-sm text-ink/60">DeckRite RV products combine practical performance with comfort and contemporary style for a range of RV applications.</p></Reveal>
@@ -348,7 +306,7 @@ export default function Home() {
   useDocumentTitle("DeckRite RV | Vinyl Flooring for RV Interiors, Garages & Ramps");
   return (
     <>
-      <Hero /><Marquee /><Spaces /><Products /><Lineup /><CtaSection action={{ label: "Contact OEM sales", ...contactLink("oem") }} />
+      <Hero /><Spaces /><Products /><Lineup /><CtaSection action={{ label: "Contact OEM sales", ...contactLink("oem") }} />
     </>
   );
 }

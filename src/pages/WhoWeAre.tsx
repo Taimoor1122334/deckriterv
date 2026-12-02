@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { Broom, Boat, Drop, Footprints, House, ShieldCheck, Tree } from "@phosphor-icons/react";
 import * as A from "../assets/images";
+import { photos } from "../assets/photos";
 import { Btn, Eyebrow, Reveal, SplitText, ease } from "../components/anim";
 import CtaSection from "../components/CtaSection";
 import { useDocumentTitle } from "../lib/utils";
@@ -25,7 +26,7 @@ function Hero() {
           className="mb-6 text-sm font-semibold tracking-wide text-brand-light">
           Who We Are
         </motion.p>
-        <h1 className="max-w-[14ch] text-5xl font-extrabold leading-none tracking-tight text-white sm:text-7xl lg:text-[5.8rem] xl:text-[7rem] 2xl:text-[8.25rem]">
+        <h1 className="max-w-[14ch] text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
           <SplitText text="One vinyl." delay={0.6} /><br />
           <SplitText text="Decks, boats" delay={0.8} className="text-white/90" /><br />
           <SplitText text="& RVs." delay={1.0} className="italic font-serif font-normal text-brand-light" />
@@ -84,7 +85,7 @@ function Story() {
         </div>
         <div className="order-1 lg:order-2">
           <Eyebrow>Our story</Eyebrow>
-          <h2 className="text-4xl font-extrabold leading-none tracking-tight text-ink md:text-6xl">
+          <h2 className="text-3xl font-extrabold leading-none tracking-tight text-ink md:text-4xl lg:text-5xl">
             <SplitText text="Vinyl, perfected" /><br /><SplitText text="since the 1970s." delay={0.2} className="font-serif italic font-normal" />
           </h2>
           <Reveal delay={0.2}>
@@ -125,7 +126,7 @@ const markets = [
     href: "https://marideck.net", external: true,
   },
   {
-    icon: Tree, name: "RV", brand: "DeckRite RV", img: A.whoRv,
+    icon: Tree, name: "RV", brand: "DeckRite RV", img: photos.toyHauler,
     desc: "ULTRA woven PVC, Shield RV and DeckRite Plank, supplied to OEM builders of towable trailers, fifth wheels and toy haulers.",
     href: "/application/interiors", external: false,
   },
@@ -138,7 +139,7 @@ function Markets() {
         <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <Eyebrow>Three markets, one material</Eyebrow>
-            <h2 className="text-4xl font-extrabold leading-none tracking-tight text-ink md:text-6xl">
+            <h2 className="text-3xl font-extrabold leading-none tracking-tight text-ink md:text-4xl lg:text-5xl">
               <SplitText text="Wherever you walk." />
             </h2>
           </div>
@@ -193,7 +194,7 @@ function Craft() {
       <div className="mx-auto grid site items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <div>
           <Eyebrow>How it's made</Eyebrow>
-          <h2 className="text-4xl font-extrabold leading-none tracking-tight text-ink md:text-6xl">
+          <h2 className="text-3xl font-extrabold leading-none tracking-tight text-ink md:text-4xl lg:text-5xl">
             <SplitText text="Extruded, laminated," /><br /><SplitText text="proven in the field." delay={0.2} className="font-serif italic font-normal" />
           </h2>
           <Reveal delay={0.2}>
@@ -237,7 +238,7 @@ function Timeline() {
     <section className="bg-ink py-24 text-white md:py-32">
       <div className="mx-auto site">
         <Eyebrow light>Milestones</Eyebrow>
-        <h2 className="mb-16 max-w-2xl text-4xl font-extrabold leading-none tracking-tight md:text-6xl">
+        <h2 className="mb-16 max-w-2xl text-3xl font-extrabold leading-none tracking-tight md:text-4xl lg:text-5xl">
           <SplitText text="Decades on the" /><br /><SplitText text="floor." delay={0.2} className="font-serif italic font-normal text-brand-light" />
         </h2>
         <div ref={ref} className="relative">

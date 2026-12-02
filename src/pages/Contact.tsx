@@ -100,7 +100,7 @@ function Hero() {
           className="mb-6 text-sm font-semibold tracking-wide text-brand-light">
           Contact Us
         </motion.p>
-        <h1 className="max-w-[16ch] text-5xl font-extrabold leading-none tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl">
+        <h1 className="max-w-[16ch] text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
           <SplitText text="Let's talk" delay={0.5} /><br />
           <SplitText text="about your" delay={0.65} className="text-white/90" /> <SplitText text="floors." delay={0.8} className="font-serif italic font-normal text-brand-light" />
         </h1>
@@ -111,7 +111,7 @@ function Hero() {
 
         <a href={SITE.phone.href} className="group mt-12 inline-block" aria-label={`Call toll free ${SITE.phone.pretty}`}>
           <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }} className="block text-[11px] uppercase tracking-[0.35em] text-white/50">Call toll free</motion.span>
-          <span className="mt-2 flex flex-wrap items-baseline text-[2.6rem] font-extrabold leading-none tracking-tight text-white sm:text-7xl lg:text-[6.5rem]">
+          <span className="mt-2 flex flex-wrap items-baseline text-4xl font-extrabold leading-none tracking-tight text-white sm:text-5xl lg:text-6xl">
             <Chars text="888-450-" delay={1.15} />
             <Chars text="DECK" delay={1.5} className="font-serif font-normal italic text-brand-light" />
           </span>
@@ -367,7 +367,7 @@ function FormSection({ topic, setTopic }: { topic: ContactTopic; setTopic: (t: C
       <div className="mx-auto grid site gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>Send a message</Eyebrow>
-          <h2 className="text-4xl font-extrabold leading-none tracking-tight text-ink md:text-6xl">
+          <h2 className="text-3xl font-extrabold leading-none tracking-tight text-ink md:text-4xl lg:text-5xl">
             <SplitText text="Drop us" /><br /><SplitText text="a line." delay={0.2} className="font-serif italic font-normal" />
           </h2>
 

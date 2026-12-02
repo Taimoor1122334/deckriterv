@@ -6,6 +6,7 @@ import {
   PaintRoller, Phone, Plus, Ruler,
 } from "@phosphor-icons/react";
 import * as A from "../assets/images";
+import { photos } from "../assets/photos";
 import { FAQS, splitVerdict, type Faq } from "../data/faqs";
 import { SITE, WARRANTY_FACTS, contactLink } from "../data/site";
 import { Btn, Eyebrow, Reveal, SplitText, ease } from "../components/anim";
@@ -33,7 +34,7 @@ function Hero({ onPick }: { onPick: (i: number) => void }) {
             className="mb-6 text-sm font-semibold tracking-wide text-brand-light">
             FAQs
           </motion.p>
-          <h1 className="max-w-[12ch] text-5xl font-extrabold leading-none tracking-tight text-white sm:text-7xl lg:text-[5.4rem] xl:text-[6.5rem] 2xl:text-[7.5rem]">
+          <h1 className="max-w-[12ch] text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
             <SplitText text="Questions?" delay={0.5} /><br />
             <SplitText text="Straight" delay={0.7} className="text-white/90" /><br />
             <SplitText text="answers." delay={0.9} className="font-serif italic font-normal text-brand-light" />
@@ -60,7 +61,7 @@ function Hero({ onPick }: { onPick: (i: number) => void }) {
 
         <div className="relative h-[68vh] lg:h-auto">
           <motion.div initial={{ clipPath: "inset(0 0 0 100%)" }} animate={{ clipPath: "inset(0 0 0 0%)" }} transition={{ duration: 1.4, ease, delay: 0.2 }} className="absolute inset-0 overflow-hidden">
-            <motion.img style={{ scale: imgScale }} src={A.faqHero} alt="A smiling RV owner sitting inside his camper" className="h-full w-full object-cover" />
+            <motion.img style={{ scale: imgScale }} src={photos.interiorLiving} alt="ULTRA woven flooring in an RV living area" className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-b from-ink via-transparent to-transparent lg:bg-gradient-to-r" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
           </motion.div>
@@ -203,7 +204,7 @@ function AnswerCard({ faq, index, compact = false }: { faq: Faq; index: number; 
         </div>
       )}
       <div className={`flex items-start ${compact ? "flex-col gap-3" : "mt-6 gap-5"}`}>
-        {verdict && <span className={`shrink-0 font-serif italic leading-[0.8] text-brand ${compact ? "text-5xl" : "text-6xl xl:text-7xl"}`}>{verdict}.</span>}
+        {verdict && <span className={`shrink-0 font-serif italic leading-[0.8] text-brand ${compact ? "text-4xl" : "text-5xl"}`}>{verdict}.</span>}
         <p className="text-base leading-relaxed text-ink/70 xl:text-lg">{rest}</p>
       </div>
       <div className="mt-8"><Visual faq={faq} /></div>
@@ -220,7 +221,7 @@ function Explorer({ active, setActive }: { active: number; setActive: (i: number
         <div className="mb-14 grid items-end gap-6 md:grid-cols-2">
           <div>
             <Eyebrow>Frequently asked</Eyebrow>
-            <h2 className="text-4xl font-extrabold leading-none tracking-tight text-ink md:text-6xl">
+            <h2 className="text-3xl font-extrabold leading-none tracking-tight text-ink md:text-4xl lg:text-5xl">
               <SplitText text="Five questions." /><br /><SplitText text="Every answer." delay={0.2} className="font-serif italic font-normal" />
             </h2>
           </div>
@@ -289,7 +290,7 @@ function Warranty() {
       <div className="relative mx-auto grid site items-center gap-16 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <Eyebrow light>Warranty</Eyebrow>
-          <h2 className="text-4xl font-extrabold leading-none tracking-tight md:text-6xl">
+          <h2 className="text-3xl font-extrabold leading-none tracking-tight md:text-4xl lg:text-5xl">
             <SplitText text="Two years of" /><br /><SplitText text="peace of mind." delay={0.2} className="font-serif italic font-normal text-brand-light" />
           </h2>
           <Reveal delay={0.2}><p className="mt-6 max-w-lg text-white/60">DeckRite RV membranes are backed by the DeckRite RV {SITE.warranty.title}. Here is what it covers at a glance.</p></Reveal>
@@ -382,7 +383,7 @@ export default function Faqs() {
         titleB="who make it."
         text={`Call DeckRite toll free ${SITE.phone.pretty}, or send us a message and we'll be glad to help.`}
         action={{ label: "Send a message", ...contactLink("product") }}
-        image={A.bannerInteriors}
+        image={photos.interiorLiving}
       />
     </>
   );

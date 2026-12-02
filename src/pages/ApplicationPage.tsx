@@ -42,7 +42,7 @@ function Hero({ app }: { app: NonNullable<ReturnType<typeof getApplication>> }) 
             {app.eyebrow}
           </p>
         </motion.div>
-        <h1 className="max-w-[16ch] text-5xl font-extrabold leading-none tracking-tight text-white sm:text-7xl lg:text-[5.6rem] xl:text-[6.8rem] 2xl:text-[8rem]">
+        <h1 className="max-w-[16ch] text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
           <SplitText text={app.title[0]} delay={0.6} /><br />
           <SplitText text={app.title[1]} delay={0.8} className="text-white/90" /><br />
           <SplitText text={app.title[2]} delay={1.0} className="italic font-serif font-normal text-brand-light" />
@@ -70,7 +70,7 @@ function Intro({ app }: { app: NonNullable<ReturnType<typeof getApplication>> })
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
           <div>
             <Eyebrow>{app.product}</Eyebrow>
-            <h2 className="text-4xl font-extrabold leading-none tracking-tight text-ink md:text-6xl">
+            <h2 className="text-3xl font-extrabold leading-none tracking-tight text-ink md:text-4xl lg:text-5xl">
               <SplitText text={app.statement} />
             </h2>
           </div>
@@ -117,7 +117,7 @@ function Features({ app }: { app: NonNullable<ReturnType<typeof getApplication>>
     <section className="bg-paper pb-24 md:pb-32">
       <div className="mx-auto site">
         <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 className="max-w-xl text-4xl font-extrabold leading-none tracking-tight text-ink md:text-6xl">
+          <h2 className="max-w-xl text-3xl font-extrabold leading-none tracking-tight text-ink md:text-4xl lg:text-5xl">
             <SplitText text="Made for" /><br /><SplitText text="real applications." delay={0.2} className="font-serif italic font-normal" />
           </h2>
           <Reveal><p className="max-w-sm text-ink/60">Wherever your RV goes, {app.product} is built for the job.</p></Reveal>
@@ -204,13 +204,13 @@ function Colors({ app }: { app: NonNullable<ReturnType<typeof getApplication>> }
         <div className="mb-12 grid items-end gap-6 md:grid-cols-2">
           <div>
             <Eyebrow light>Design & Color Options</Eyebrow>
-            <h2 className="text-4xl font-extrabold leading-none tracking-tight md:text-6xl">
+            <h2 className="text-3xl font-extrabold leading-none tracking-tight md:text-4xl lg:text-5xl">
               <SplitText text="Pick your" /><br /><SplitText text="pattern." delay={0.2} className="font-serif italic font-normal text-brand-light" />
             </h2>
           </div>
           <Reveal delay={0.2}>
             <p className="max-w-md text-white/60 md:ml-auto">
-              {app.colors.length} authentic {app.product} finishes straight from our catalog. Select a swatch, then hover the large sample to inspect the texture up close.
+              {app.colors.length} authentic {app.product} finishes straight from our catalog. Select a swatch to see the full sample.
             </p>
           </Reveal>
         </div>
@@ -226,7 +226,7 @@ function Install({ app }: { app: NonNullable<ReturnType<typeof getApplication>> 
       <div className="mx-auto grid site gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
         <div>
           <Eyebrow>Installation</Eyebrow>
-          <h2 className="text-4xl font-extrabold leading-none tracking-tight text-ink md:text-6xl">
+          <h2 className="text-3xl font-extrabold leading-none tracking-tight text-ink md:text-4xl lg:text-5xl">
             <SplitText text={app.install.title} />
           </h2>
         </div>
@@ -267,7 +267,7 @@ function Related() {
     <section className="bg-paper pb-24 md:pb-32">
       <div className="mx-auto site">
         <Eyebrow>Applications</Eyebrow>
-        <h2 className="mb-12 max-w-2xl text-4xl font-extrabold leading-none tracking-tight text-ink md:text-6xl">
+        <h2 className="mb-12 max-w-2xl text-3xl font-extrabold leading-none tracking-tight text-ink md:text-4xl lg:text-5xl">
           <SplitText text="Explore the other" /><br /><SplitText text="applications." delay={0.2} className="font-serif italic font-normal" />
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
