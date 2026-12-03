@@ -44,7 +44,7 @@ function Hero() {
       <div ref={contentRef} className="relative z-10 mx-auto flex min-h-[inherit] site flex-col justify-center pb-16 pt-36 md:pb-32 md:pt-48 lg:pb-36 lg:pt-56">
         <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6, duration: 0.8 }}
           className="mb-6 text-sm font-semibold tracking-wide text-brand-light">
-          Ramps and toy hauler floors
+          Premium OEM Flooring Solutions
         </motion.p>
         <h1 className="max-w-[18ch] text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
           <SplitText text="RV Flooring." delay={0.7} /><br />
@@ -52,8 +52,8 @@ function Hero() {
           <SplitText text="Refined by Design." delay={1.1} className="italic font-serif font-normal text-brand-light" />
         </h1>
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5, duration: 0.8 }}
-          className="mt-8 max-w-lg text-lg leading-relaxed text-white/70">
-          OEM flooring for toy hauler ramps and garages, plus ULTRA woven PVC for interiors. Built for RV manufacturers.
+          className="mt-8 max-w-xl text-lg leading-relaxed text-white/70">
+          Innovative vinyl flooring solutions engineered for RV manufacturers. From rugged toy hauler garages and ramps to sophisticated living spaces, DeckRite RV delivers performance, durability and distinctive design.
         </motion.p>
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.7, duration: 0.8 }} className="mt-10 flex flex-wrap gap-4">
           <Btn {...contactLink("oem")}>OEM Inquiry</Btn><Btn variant="ghost" scrollTo="spaces">Explore Products</Btn>
@@ -155,104 +155,100 @@ const products = [
   },
 ];
 
+type Finish = (typeof products)[number];
+
+function FinishFacts({ item, on = "ink" }: { item: Finish; on?: "ink" | "paper" }) {
+  const light = on === "paper";
+  return (
+    <>
+      <p className={`mt-3 text-sm leading-relaxed ${light ? "text-ink/70" : "max-w-3xl text-white/60 md:text-base"}`}>{item.desc}</p>
+      <div className={`mt-5 grid grid-cols-3 gap-px overflow-hidden ${light ? "bg-ink/10" : "bg-white/10"}`}>
+        {item.specs.map((s) => (
+          <div key={s.label} className={`p-3 ${light ? "bg-paper" : "bg-ink"}`}>
+            <s.icon size={20} weight="duotone" className={light ? "text-brand" : "text-brand-light"} />
+            <div className="mt-2 text-xs font-semibold md:text-sm">{s.value}</div>
+            <div className={`mt-1 text-[10px] uppercase tracking-wider ${light ? "text-ink/45" : "text-white/40"}`}>{s.label}</div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <Link to={item.to} className="group relative inline-flex items-center gap-3 overflow-hidden bg-brand px-5 py-3 text-sm font-semibold uppercase tracking-wide text-white">
+          <span className="absolute inset-0 -translate-x-full bg-white/15 transition-transform duration-500 group-hover:translate-x-0" />
+          <span className="relative">View Color Options</span>
+          <span className="relative transition-transform duration-300 group-hover:translate-x-1">→</span>
+        </Link>
+        <Link {...contactLink("oem")} className={`group inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold uppercase tracking-wide ${light ? "text-ink/70 hover:text-ink" : "text-white/80 hover:text-white"}`}>
+          OEM inquiry <ArrowUpRight size={18} weight="bold" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </Link>
+        {"specSheet" in item && item.specSheet && (
+          <SpecSheetLink id={item.specSheet} className={`inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold uppercase tracking-wide ${light ? "text-ink/70 hover:text-ink" : "text-white/80 hover:text-white"}`}>
+            <FilePdf size={18} weight="duotone" /> Spec sheet
+          </SpecSheetLink>
+        )}
+        {"careSheet" in item && item.careSheet && (
+          <CareSheetLink className={`inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold uppercase tracking-wide ${light ? "text-ink/70 hover:text-ink" : "text-white/80 hover:text-white"}`}>
+            <Broom size={18} weight="duotone" /> Care sheet
+          </CareSheetLink>
+        )}
+      </div>
+    </>
+  );
+}
+
 function Products() {
   const [active, setActive] = useState(0);
   const p = products[active];
   return (
-    <section className="relative overflow-x-hidden bg-ink py-10 text-white md:py-12 lg:flex lg:min-h-[100svh] lg:flex-col lg:pb-8 lg:pt-[7.25rem]">
-      <div className="pointer-events-none absolute inset-0 opacity-60" style={{ background: `radial-gradient(60% 50% at 75% 40%, ${p.tint}33, transparent 70%)`, transition: "background 0.8s" }} />
+    <section className="relative overflow-x-hidden bg-ink py-20 text-white md:py-28">
       <div className="grain absolute inset-0" />
-      <div className="relative mx-auto flex min-h-0 w-full flex-1 flex-col site">
-        <div className="mb-5 shrink-0">
+      <div className="relative mx-auto site">
+        <div className="mb-10 max-w-2xl">
           <Reveal><p className="mb-3 flex items-center gap-2 text-sm font-semibold tracking-wide text-brand-light"><Swatches size={18} weight="duotone" /> Design & Color Options</p></Reveal>
           <h2 className="text-3xl font-extrabold leading-none tracking-tight md:text-4xl lg:text-5xl">
             <SplitText text="See the texture." /><br /><SplitText text="Find your finish." delay={0.2} className="font-serif italic font-normal text-brand-light" />
           </h2>
-          <Reveal delay={0.2}><p className="mt-4 max-w-xl text-sm text-white/60 xl:text-base">Explore ULTRA woven PVC, DeckRite Plank and Shield RV surfaces, each designed for a different part of your RV.</p></Reveal>
+          <Reveal delay={0.2}><p className="mt-4 text-sm text-white/60 md:text-base">Three flooring families, each shown as the material looks.</p></Reveal>
         </div>
 
-        <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1.75fr)_minmax(17rem,0.85fr)] lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-8 lg:gap-y-4">
-          <div className="min-h-0 lg:col-start-1 lg:row-start-1">
-            <div className="group relative flex h-[52vh] min-h-[300px] w-full items-center justify-center overflow-hidden bg-[#1a1c1f] ring-1 ring-white/10 lg:h-full lg:min-h-[420px]">
-              <AnimatePresence mode="popLayout">
-                <motion.div key={p.code} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease }} className="absolute inset-0 flex items-center justify-center p-6">
-                  <img
-                    src={p.img}
-                    alt={`${p.name} — ${p.zone} flooring sample`}
-                    draggable={false}
-                    className="max-h-full max-w-full select-none object-contain"
-                  />
-                </motion.div>
-              </AnimatePresence>
-              <div className="pointer-events-none absolute left-5 top-5 flex items-center gap-2 bg-black/40 px-3 py-2 text-[10px] uppercase tracking-[0.25em] backdrop-blur-md">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand-light" /> {p.code}
+        <div className="grid gap-8 md:hidden">
+          {products.map((t) => (
+            <article key={t.code} className="bg-paper p-5 text-ink">
+              <div className="aspect-[4/3] overflow-hidden bg-white ring-1 ring-ink/10">
+                <img src={t.img} alt={`${t.name} flooring sample`} className="h-full w-full object-cover" />
               </div>
-            </div>
-          </div>
+              <h3 className="mt-4 text-2xl font-bold">{t.name}</h3>
+              <p className="mt-1 text-xs uppercase tracking-[0.16em] text-ink/45">{t.zone}</p>
+              <FinishFacts item={t} on="paper" />
+            </article>
+          ))}
+        </div>
 
-          <div className="order-2 flex flex-col justify-start lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1">
-            <AnimatePresence mode="wait">
-              <motion.div key={p.code} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5, ease }}>
-                <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-white/50">
-                  <Stack size={16} weight="duotone" className="text-brand-light" /> {p.zone}
-                </div>
-                <h3 className="mt-2 text-3xl font-bold md:text-4xl">{p.name}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/60">{p.desc}</p>
-                <div className="mt-4 grid grid-cols-3 gap-px overflow-hidden bg-white/10">
-                  {p.specs.map((s, i) => (
-                    <motion.div key={s.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.08 }} className="bg-ink p-3">
-                      <s.icon size={22} weight="duotone" className="text-brand-light" />
-                      <div className="mt-2 text-xs font-semibold md:text-sm">{s.value}</div>
-                      <div className="mt-1 text-[11px] uppercase tracking-wider text-white/40">{s.label}</div>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-            </AnimatePresence>
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <Link to={p.to} className="group relative inline-flex items-center gap-3 overflow-hidden bg-brand px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white">
-                <span className="absolute inset-0 -translate-x-full bg-white/15 transition-transform duration-500 group-hover:translate-x-0" />
-                <span className="relative">View Color Options</span>
-                <span className="relative transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </Link>
-              <Link {...contactLink("oem")} className="group inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold uppercase tracking-wide text-white/80 hover:text-white">
-                OEM inquiry <ArrowUpRight size={18} weight="bold" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
-              {"specSheet" in p && p.specSheet && (
-                <SpecSheetLink id={p.specSheet} className="inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold uppercase tracking-wide text-white/80 hover:text-white">
-                  <FilePdf size={18} weight="duotone" /> Spec sheet
-                </SpecSheetLink>
-              )}
-              {"careSheet" in p && p.careSheet && (
-                <CareSheetLink className="inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold uppercase tracking-wide text-white/80 hover:text-white">
-                  <Broom size={18} weight="duotone" /> Care sheet
-                </CareSheetLink>
-              )}
-            </div>
-          </div>
-
-          <div className="order-1 grid grid-cols-3 gap-3 lg:order-none lg:col-start-1 lg:row-start-2 lg:gap-4">
+        <div className="hidden md:block">
+          <div className="grid gap-8 bg-paper p-8 text-ink md:grid-cols-3 md:p-10">
             {products.map((t, i) => (
-              <Reveal key={t.code} delay={i * 0.08}>
-                <button onClick={() => setActive(i)} className={`group relative block w-full text-left transition ${active === i ? "" : "opacity-60 hover:opacity-100"}`}>
-                  <div className="relative flex h-28 items-center justify-center overflow-hidden bg-[#1a1c1f] ring-1 ring-white/10 sm:h-32">
-                    <img src={t.thumb} alt={`${t.name} swatch`} className="max-h-full max-w-full object-contain" />
-                    {active === i && <motion.span layoutId="thumbRing" className="absolute inset-0 ring-2 ring-inset ring-brand-light" transition={{ type: "spring", stiffness: 300, damping: 30 }} />}
+              <button key={t.code} type="button" onClick={() => setActive(i)} aria-pressed={active === i} className="group text-left">
+                <div className={`relative aspect-square overflow-hidden bg-white ${active === i ? "ring-2 ring-brand" : "ring-1 ring-ink/10"}`}>
+                  <img src={t.img} alt={`${t.name} flooring sample`} className="h-full w-full object-cover" />
+                </div>
+                <div className="mt-4 flex items-start justify-between gap-3">
+                  <div>
+                    <div className="text-sm font-semibold uppercase tracking-wide">{t.name}</div>
+                    <div className="mt-1 text-xs uppercase tracking-[0.16em] text-ink/45">{t.zone}</div>
                   </div>
-                  <div className="mt-2 flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="truncate text-sm font-semibold">{t.name}</div>
-                      <div className="hidden truncate text-[11px] uppercase tracking-wider text-white/40 sm:block">{t.zone}</div>
-                    </div>
-                    <span className="font-mono text-xs text-white/40">0{i + 1}</span>
-                  </div>
-                  <div className="mt-2 h-px w-full bg-white/10">
-                    {active === i && <motion.div layoutId="thumbBar" className="h-px bg-brand-light" />}
-                  </div>
-                </button>
-              </Reveal>
+                  <span className={`mt-1 h-2 w-2 shrink-0 rounded-full ${active === i ? "bg-brand" : "bg-ink/15"}`} />
+                </div>
+              </button>
             ))}
           </div>
+          <AnimatePresence mode="wait">
+            <motion.div key={p.code} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease }} className="mt-8">
+              <div className="flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-white/50">
+                <Stack size={16} weight="duotone" className="text-brand-light" /> {p.zone}
+              </div>
+              <h3 className="mt-2 text-3xl font-bold md:text-4xl">{p.name}</h3>
+              <FinishFacts item={p} />
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>

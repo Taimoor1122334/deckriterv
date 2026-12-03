@@ -1,55 +1,33 @@
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
 import { Reveal } from "./anim";
 
 export type Swatch = { name: string; group?: string; thumb: string; img: string; tint: string };
+export type SwatchFact = { label: string; value: string };
 
-// Catalog sample at its own size. Stretching these crops makes the pattern blurry.
-export default function SwatchViewer({ swatches, thumbsPerRow = 3 }: { swatches: Swatch[]; thumbsPerRow?: number; wide?: boolean }) {
-  const [active, setActive] = useState(0);
-  const p = swatches[active];
+// Catalog samples, shown near their photo size so the pattern stays sharp.
+export default function SwatchViewer({ swatches, facts = [] }: { swatches: Swatch[]; facts?: SwatchFact[]; thumbsPerRow?: number; wide?: boolean }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
-      <Reveal>
-        <div className="relative flex aspect-[4/3] max-h-[460px] min-h-[280px] w-full items-center justify-center overflow-hidden bg-[#1a1c1f] ring-1 ring-white/10">
-          <AnimatePresence mode="popLayout">
-            <motion.div key={p.name} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] as const }} className="absolute inset-0 flex items-center justify-center p-4">
-              <img
-                src={p.img}
-                alt={`${p.name} flooring swatch`}
-                draggable={false}
-                className="max-h-full max-w-full select-none object-contain"
-              />
-            </motion.div>
-          </AnimatePresence>
-          <div className="pointer-events-none absolute left-5 top-5 flex items-center gap-2 bg-black/40 px-3 py-2 text-[10px] uppercase tracking-[0.25em] text-white/80 backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-light" /> {p.group ?? "Swatch"}
-          </div>
-        </div>
-      </Reveal>
-
-      <div className="flex flex-col">
-        <AnimatePresence mode="wait">
-          <motion.div key={p.name} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] as const }}>
-            <div className="text-3xl font-bold text-white md:text-4xl">{p.name}</div>
-            {p.group && <div className="mt-2 text-xs uppercase tracking-[0.3em] text-white/40">{p.group}</div>}
-          </motion.div>
-        </AnimatePresence>
-        <div className="mt-6 grid gap-3" style={{ gridTemplateColumns: `repeat(${Math.min(thumbsPerRow, 2)}, minmax(0,1fr))` }}>
-          {swatches.map((t, i) => (
-            <button key={t.name} onClick={() => setActive(i)} className={`group relative block text-left transition ${active === i ? "" : "opacity-70 hover:opacity-100"}`}>
-              <div className="relative flex aspect-square max-h-44 items-center justify-center overflow-hidden bg-[#1a1c1f] ring-1 ring-white/10">
-                <img src={t.thumb} alt={`${t.name} swatch`} className="max-h-full max-w-full object-contain" />
-                {active === i && <motion.span layoutId="swRing" className="absolute inset-0 ring-2 ring-inset ring-brand-light" transition={{ type: "spring", stiffness: 300, damping: 30 }} />}
-              </div>
-              <div className="mt-2 flex items-center justify-between gap-2">
-                <span className="truncate text-xs font-semibold text-white/80">{t.name}</span>
-                {active === i && <span className="h-1.5 w-1.5 rounded-full bg-brand-light" />}
-              </div>
-            </button>
-          ))}
-        </div>
-      </div>
+    <div className="grid gap-x-8 gap-y-12 bg-paper p-6 text-ink sm:p-8 md:p-10 sm:grid-cols-2 xl:grid-cols-4">
+      {swatches.map((t, i) => (
+        <Reveal key={t.name} delay={i * 0.05}>
+          <article>
+            <div className="aspect-square overflow-hidden bg-white ring-1 ring-ink/10">
+              <img src={t.img} alt={`${t.name} flooring sample`} draggable={false} className="h-full w-full object-cover" />
+            </div>
+            <h3 className="mt-4 text-sm font-semibold uppercase tracking-wide text-ink">{t.name}</h3>
+            {t.group && <p className="mt-1 text-xs uppercase tracking-[0.18em] text-ink/45">{t.group}</p>}
+            {facts.length > 0 && (
+              <dl className="mt-4 border-t border-ink/10 text-sm">
+                {facts.map((fact) => (
+                  <div key={fact.label} className="grid grid-cols-[7.5rem_1fr] gap-3 border-b border-ink/10 py-2">
+                    <dt className="text-[11px] uppercase tracking-wider text-ink/45">{fact.label}</dt>
+                    <dd className="text-ink/80">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </article>
+        </Reveal>
+      ))}
     </div>
   );
 }

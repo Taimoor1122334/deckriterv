@@ -3,7 +3,7 @@ const blackPng = new URL("../assets/deckrite-rv-logo-black.png", import.meta.url
 
 /** White wordmark for the dark header and footer. */
 const VARIANTS = {
-  nav: { src: lightPng, wrap: "", img: "h-16 sm:h-[4.5rem] lg:h-20" },
+  nav: { src: lightPng, wrap: "", img: "h-20 sm:h-[5.625rem] lg:h-[6.25rem]" },
   footer: { src: lightPng, wrap: "", img: "h-16 md:h-24" },
   inline: { src: blackPng, wrap: "", img: "h-8" },
 } as const;

@@ -210,11 +210,14 @@ function Colors({ app }: { app: NonNullable<ReturnType<typeof getApplication>> }
           </div>
           <Reveal delay={0.2}>
             <p className="max-w-md text-white/60 md:ml-auto">
-              {app.colors.length} authentic {app.product} finishes straight from our catalog. Select a swatch to see the full sample.
+              {app.colors.length} authentic {app.product} finishes, shown the way the material looks on the floor.
             </p>
           </Reveal>
         </div>
-          <SwatchViewer swatches={app.colors} thumbsPerRow={2} />
+        <div className="mb-12 overflow-hidden ring-1 ring-white/10">
+          <img src={app.lifestyle} alt={app.lifestyleTitle} className="aspect-[16/7] w-full object-cover object-[center_72%]" />
+        </div>
+        <SwatchViewer swatches={app.colors} facts={app.specs.map(({ label, value }) => ({ label, value }))} />
       </div>
     </section>
   );

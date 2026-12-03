@@ -2,6 +2,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowRight, BookOpen, CaretDown, List, MapPin, Phone, SealCheck, X } from "@phosphor-icons/react";
+import deckriteMark from "../assets/family/deckrite-light.png";
+import marideckMark from "../assets/family/marideck-light.png";
 import { getApplication } from "../data/applications";
 import { SITE, contactLink } from "../data/site";
 import BrochureLink from "./BrochureLink";
@@ -9,13 +11,18 @@ import WarrantyLink from "./WarrantyLink";
 import SocialLinks from "./SocialLinks";
 import Logo from "./Logo";
 
+const SISTER_MARKS = [
+  { name: "DeckRite", href: SITE.sister[0].href, src: deckriteMark },
+  { name: "MariDeck", href: SITE.sister[1].href, src: marideckMark },
+] as const;
+
 const ease = [0.22, 1, 0.36, 1] as const;
 const APP_ORDER = ["interiors", "sport-utility", "ramp-deck"] as const;
 const APPS = APP_ORDER.map((slug) => getApplication(slug)!);
 
 function NavItem({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <NavLink to={to} className={({ isActive }) => `group relative text-sm transition ${isActive ? "text-white" : "text-white/75 hover:text-white"}`}>
+    <NavLink to={to} className={({ isActive }) => `group relative text-sm font-medium transition ${isActive ? "text-white" : "text-white/90 hover:text-white"}`}>
       {({ isActive }) => (
         <>
           {children}
@@ -81,7 +88,7 @@ export default function Nav() {
   return (
     <motion.header initial={{ y: -90 }} animate={{ y: 0 }} transition={{ duration: 0.8, ease }} className="fixed inset-x-0 top-0 z-50">
       {/* Utility bar - collapses once the page scrolls */}
-      <div className={`hidden overflow-hidden bg-ink/70 backdrop-blur-md transition-all duration-500 md:block ${scrolled ? "max-h-0 opacity-0" : "max-h-12 border-b border-white/10 opacity-100"}`}>
+      <div className={`hidden overflow-hidden bg-ink/70 backdrop-blur-md transition-all duration-500 md:block ${scrolled ? "max-h-0 opacity-0" : "max-h-16 border-b border-white/10 opacity-100"}`}>
         <div className="mx-auto flex site items-center justify-between py-2 text-xs text-white/60">
           <div className="flex items-center gap-6">
             <a href={SITE.phone.href} className="flex items-center gap-2 transition hover:text-white">
@@ -91,6 +98,14 @@ export default function Nav() {
             <span className="hidden items-center gap-2 lg:flex"><MapPin size={14} weight="duotone" className="text-brand-light" /> North Little Rock, Arkansas</span>
           </div>
           <div className="flex items-center gap-5">
+            <span className="flex items-center gap-4">
+              {SISTER_MARKS.map((mark) => (
+                <a key={mark.name} href={mark.href} target="_blank" rel="noopener noreferrer" className="opacity-90 transition hover:opacity-100" aria-label={mark.name}>
+                  <img src={mark.src} alt="" className="h-6 w-auto" />
+                </a>
+              ))}
+            </span>
+            <span className="h-3 w-px bg-white/20" />
             <WarrantyLink className="flex items-center gap-2 transition hover:text-white">
               <SealCheck size={14} weight="duotone" className="text-brand-light" /> Warranty <span className="text-white/35">PDF</span>
             </WarrantyLink>
@@ -104,7 +119,7 @@ export default function Nav() {
       </div>
 
       {/* Main bar */}
-      <div ref={barRef} className={`relative z-50 transition-all duration-500 ${solid && !menuOpen ? "bg-ink/90 py-3 backdrop-blur-xl" : "py-5"}`}>
+      <div ref={barRef} className={`relative z-50 border-b border-white/10 backdrop-blur-xl transition-all duration-500 ${menuOpen ? "bg-ink py-4" : solid ? "bg-ink/90 py-3" : "bg-ink/60 py-4"}`}>
         <div className="mx-auto flex site items-center justify-between">
           <Link to="/" className="block" aria-label="DeckRite RV home">
             <Logo variant="nav" />
@@ -118,7 +133,7 @@ export default function Nav() {
                 aria-expanded={appsOpen}
                 onPointerDown={(e) => { lastPointer.current = e.pointerType; }}
                 onClick={(e) => (e.detail > 0 && lastPointer.current === "mouse" ? setAppsOpen(true) : setAppsOpen((v) => !v))}
-                className={`group relative flex items-center gap-1.5 text-sm transition ${appsActive || appsOpen ? "text-white" : "text-white/75 hover:text-white"}`}
+                className={`group relative flex items-center gap-1.5 text-sm font-medium transition ${appsActive || appsOpen ? "text-white" : "text-white/90 hover:text-white"}`}
               >
                 Applications
                 <CaretDown size={12} weight="bold" className={`transition-transform duration-300 ${appsOpen ? "rotate-180" : ""}`} />
